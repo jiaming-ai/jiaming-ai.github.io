@@ -531,34 +531,75 @@ def L2(en, zh):
     return '<span lang="en">%s</span><span lang="zh-Hans">%s</span>' % (en, zh)
 
 
+def home_authors(byline):
+    """Shorten long bylines without dropping the site owner's name or changing order."""
+    names = byline.split(", ")
+    authors = ["<strong>%s</strong>" % html.escape(n) if n == NAME else html.escape(n)
+               for n in names]
+    full = ", ".join(authors)
+    if len(names) <= 5:
+        return full
+    # Keep a single gap and preserve the owner's position in either half.
+    owner = names.index(NAME) if NAME in names else 0
+    if owner < len(names) // 2:
+        short = authors[:max(2, owner + 1)] + ["…", authors[-1]]
+    else:
+        short = [authors[0], "…"] + authors[owner:]
+    return ('<details class="byline"><summary><span class="short">%s</span>'
+            '<span class="full">%s</span></summary></details>' % (", ".join(short), full))
+
+
+def home_recognition(pub):
+    """Keep the year separate from conference names and omit preprint labels."""
+    venue = pub.get("venueShort") or pub["venue"]
+    parts = []
+    if not re.search(r"arxiv|preprint|under review", venue, re.I):
+        venue = re.sub(r"\s*\b%s\b" % pub["year"], "", venue).strip()
+        parts.append('<span class="venue">%s</span>' % html.escape(venue))
+    if pub.get("award"):
+        label = L2(html.escape(pub["award"]), html.escape(pub.get("awardZh") or pub["award"]))
+        if pub.get("awardUrl"):
+            parts.append('<a class="award" href="%s">%s</a>' % (attr(pub["awardUrl"]), label))
+        else:
+            parts.append('<span class="award">%s</span>' % label)
+    if not parts:
+        return ""
+    return '<div class="recognition">%s</div>' % ' <span aria-hidden="true">·</span> '.join(parts)
+
+
 def render_home_pubs():
-    """Keep the homepage compact, with the title linking straight to the paper."""
+    """Render compact, fully static publication rows for both homepage editions."""
     rows = []
     for pub in PUBS:
         if not pub.get("selected"):
             continue
-        links = pub.get("links") or {}
-        url = next((links[key] for key in ("arxiv", "PDF", "paper", "project")
-                    if links.get(key) and links[key] != "#"), None)
-        if not url:
-            raise ValueError("Missing selected publication link for " + pub["title"])
-        venue = pub.get("venueShort") or pub["venue"]
-        if str(pub["year"]) not in venue:
-            venue += " " + str(pub["year"])
-        venue = html.escape(venue)
-        if pub.get("venueShort") == "Under review":
-            venue = "arXiv %s · %s" % (pub["year"], L2("Under review", "审稿中"))
-        award = ""
-        if pub.get("award"):
-            label = L2(html.escape(pub["award"]), html.escape(pub.get("awardZh") or pub["award"]))
-            if pub.get("awardUrl"):
-                award = '<a class="award" href="%s">%s</a>' % (attr(pub["awardUrl"]), label)
-            else:
-                award = '<span class="award">%s</span>' % label
+        links = pub["links"]
+        paper = next((links[k] for k in ("arxiv", "PDF", "paper")
+                      if links.get(k) and links[k] != "#"), None)
+        if not paper:
+            raise ValueError("Missing paper link for " + pub["title"])
+        image = pub.get("thumbnail")
+        if not image or not (ROOT / image).is_file():
+            raise ValueError("Missing thumbnail for " + pub["title"])
+        actions = []
+        if links.get("project"):
+            actions.append('<a href="%s">%s</a>' % (attr(links["project"]), L2("Project", "项目")))
+        actions.append('<a href="%s">%s</a>' % (attr(paper), L2("Paper", "论文")))
+        title = html.escape(pub["title"])
+        authors = home_authors(pub["authors"])
+        recognition = home_recognition(pub)
+        if recognition:
+            recognition = f"    {recognition}\n"
         rows.append(
-            '<div class="publication"><a class="paper" href="%s">%s</a>'
-            '<span class="venue">%s</span>%s</div>' % (
-                attr(url), html.escape(pub["title"]), venue, award))
+            f'<article class="publication">\n'
+            f'  <img class="thumbnail" src="{attr(image)}" alt="" loading="lazy" decoding="async">\n'
+            f'  <time>{pub["year"]}</time>\n'
+            f'  <div class="entry">\n'
+            f'    <h3><a class="paper" href="{attr(paper)}">{title}</a></h3>\n'
+            f'    <div class="authors">{authors}</div>\n'
+            f'{recognition}    <div class="resources">{" ".join(actions)}</div>\n'
+            f'  </div>\n'
+            f'</article>')
     return "\n".join(rows)
 
 
