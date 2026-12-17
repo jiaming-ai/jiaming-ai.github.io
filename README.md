@@ -38,7 +38,7 @@ jiaming/
 ## 🔧 How to Update Content
 
 ### Publications
-Edit `data/publications.json`, then run `python3 tools/seo/build.py`. For homepage papers, set `"selected": true`, provide a local `thumbnail` path under `assets/img/publications/` and include an `arxiv`, `PDF` or `paper` link. Add `links.project` for the Website link. For a video preview, place a short GIF beside the static thumbnail with the same base name. Readers who prefer reduced motion see the still image. The homepage shows the venue and year together next to any award. Preprints show just the year. Set `awardUrl` to link the award to its certificate or announcement. Author lists longer than five names expand on click.
+Edit `data/publications.json`, then run `python3 tools/seo/build.py`. For homepage papers, set `"selected": true`, provide a local `thumbnail` path under `assets/img/publications/` and link to the arXiv abstract in `links.arxiv` or the publisher’s abstract in `links.paper`. Titles open `links.project` when available and otherwise open the abstract. Use `links.code` for source repositories. For a video preview, place a short GIF beside the static thumbnail with the same base name. Readers who prefer reduced motion see the still image. The homepage shows the venue and year together next to any award. Preprints show just the year. Set `awardUrl` to link the award to its certificate or announcement. Author lists longer than five names expand on click.
 ```json
 {
     "year": 2024,

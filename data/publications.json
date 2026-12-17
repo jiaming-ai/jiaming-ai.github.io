@@ -7,7 +7,6 @@
         "venueShort": "Preprints.org 2026",
         "links": {
             "paper": "https://www.preprints.org/manuscript/202610.2747",
-            "PDF": "agentic-robotics/agentic-robotics-survey.pdf",
             "project": "agentic-robotics/"
         },
         "selected": true,
@@ -147,7 +146,7 @@
         "venueShort": "IROS 2025 WIR-M Workshop",
         "links": {
             "arxiv": "https://arxiv.org/abs/2502.04873",
-            "project": "https://github.com/StevenLiudw/TOG"
+            "code": "https://github.com/StevenLiudw/TOG"
         },
         "award": "Best Workshop Paper Prize",
         "awardUrl": "assets/img/awards/tog-iros25-best-paper.jpg",

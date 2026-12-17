@@ -586,17 +586,19 @@ def render_home_pubs():
     for pub in PUBS:
         if not pub.get("selected"):
             continue
-        links = pub["links"]
-        paper = next((links[k] for k in ("arxiv", "PDF", "paper")
-                      if links.get(k) and links[k] != "#"), None)
-        if not paper:
-            raise ValueError("Missing paper link for " + pub["title"])
+        links = {k: v for k, v in pub["links"].items() if v and v != "#"}
+        paper = links.get("arxiv") or links.get("paper")
+        if not paper or re.search(r"arxiv\.org/pdf/|\.pdf(?:[?#]|$)", paper, re.I):
+            raise ValueError("Missing paper abstract page for " + pub["title"])
+        primary = links.get("project") or paper
         image = pub.get("thumbnail")
         if not image or not (ROOT / image).is_file():
             raise ValueError("Missing thumbnail for " + pub["title"])
         actions = []
         if links.get("project"):
             actions.append('<a href="%s">%s</a>' % (attr(links["project"]), L2("Website", "网站")))
+        if links.get("code"):
+            actions.append('<a href="%s">%s</a>' % (attr(links["code"]), L2("Code", "代码")))
         actions.append('<a href="%s">%s</a>' % (attr(paper), L2("Paper", "论文")))
         title = html.escape(pub["title"])
         authors = home_authors(pub["authors"])
@@ -604,7 +606,7 @@ def render_home_pubs():
             f'<article class="publication">\n'
             f'  {home_thumbnail(image)}\n'
             f'  <div class="entry">\n'
-            f'    <h3><a class="paper" href="{attr(paper)}">{title}</a></h3>\n'
+            f'    <h3><a class="paper" href="{attr(primary)}">{title}</a></h3>\n'
             f'    <div class="authors">{authors}</div>\n'
             f'    {home_recognition(pub)}\n'
             f'    <div class="resources">{" ".join(actions)}</div>\n'
