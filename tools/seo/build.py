@@ -550,8 +550,11 @@ def render_home_pubs():
             venue = "arXiv %s · %s" % (pub["year"], L2("Under review", "审稿中"))
         award = ""
         if pub.get("award"):
-            award = '<span class="award">%s</span>' % L2(
-                html.escape(pub["award"]), html.escape(pub.get("awardZh") or pub["award"]))
+            label = L2(html.escape(pub["award"]), html.escape(pub.get("awardZh") or pub["award"]))
+            if pub.get("awardUrl"):
+                award = '<a class="award" href="%s">%s</a>' % (attr(pub["awardUrl"]), label)
+            else:
+                award = '<span class="award">%s</span>' % label
         rows.append(
             '<div class="publication"><a class="paper" href="%s">%s</a>'
             '<span class="venue">%s</span>%s</div>' % (

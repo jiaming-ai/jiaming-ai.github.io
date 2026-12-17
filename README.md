@@ -28,7 +28,7 @@ jiaming/
 
 ## ✨ Features
 
-- **Homepage**: A short biography, four research projects and linked publications. The homepage uses `css/home.css`, local fonts and a vector name seal. Workshops and teaching are in the disclosure below the publication list.
+- **Homepage**: A short biography, a research question, current work and linked publications. The homepage uses `css/home.css`, local fonts and a vector name seal. Workshops and teaching are in the disclosure below the publication list.
 - **Interior pages**: The research, writing, biography and contact pages retain the sidebar, mobile navigation and light/dark themes.
 - **Data-Driven**: Publications stored in JSON for easy updates
 - **Dark/Light Theme**: Toggle with localStorage persistence
@@ -38,7 +38,7 @@ jiaming/
 ## 🔧 How to Update Content
 
 ### Publications
-Edit `data/publications.json`, then run `python3 tools/seo/build.py`. Mark homepage papers with `"selected": true` and provide an arXiv, PDF, paper or project link. The homepage uses `venueShort` and displays any awards below the title.
+Edit `data/publications.json`, then run `python3 tools/seo/build.py`. Mark homepage papers with `"selected": true` and provide an arXiv, PDF, paper or project link. The homepage uses `venueShort` and displays any awards below the title. Set `awardUrl` to link an award to its certificate or announcement.
 ```json
 {
     "year": 2024,
