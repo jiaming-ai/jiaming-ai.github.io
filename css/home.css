@@ -411,6 +411,13 @@ html[lang="zh-Hans"] :is(#focus, .bio) {
   }
 }
 
+@media (max-width: 22rem) {
+  nav {
+    font-size: .9rem;
+    gap: .4rem;
+  }
+}
+
 @media (max-width: 38rem) {
   .service {
     margin-top: 2rem;

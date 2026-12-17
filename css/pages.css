@@ -372,3 +372,21 @@ html[lang="zh-Hans"] .interior main {
     font-size: 1rem;
   }
 }
+
+/* On phones, keep the language switch beside the name so all sections fit. */
+@media (max-width: 26rem) {
+  .masthead {
+    position: relative;
+  }
+
+  .masthead nav {
+    gap: .4rem;
+    font-size: clamp(.83rem, 4.1vw, .93rem);
+  }
+
+  .masthead [data-language] {
+    position: absolute;
+    top: .16rem;
+    right: 0;
+  }
+}
