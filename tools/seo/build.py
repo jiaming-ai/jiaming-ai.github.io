@@ -80,7 +80,7 @@ CORE_PAGES = ["index.html", "pages/about.html", "pages/research.html", "pages/bl
 KNOWS_ABOUT = [
     "Robotics", "Embodied AI", "Robot navigation", "Topological mapping", "Visual relocalization",
     "Long-term robot memory", "Object search", "Social navigation", "Vision-language-action models",
-    "Robot learning", "Agentic robotics", "World models",
+    "Robot learning", "Agentic robotics", "World models", "Robotic manipulation", "Recursive self-improvement",
 ]
 AWARDS = [
     "Champion, REAL-I: Real-world Embodied AI Learning Challenge, IEEE ICRA 2026",
@@ -90,7 +90,7 @@ AWARDS = [
     "Forbes China 30 Under 30 (2014)",
 ]
 KNOWS_ABOUT_ZH = ["机器人学", "具身智能", "机器人导航", "拓扑建图", "视觉重定位", "机器人长期记忆", "物体搜索",
-                  "社交导航", "视觉-语言-动作模型", "机器人学习", "智能体机器人", "世界模型"]
+                  "社交导航", "视觉-语言-动作模型", "机器人学习", "智能体机器人", "世界模型", "机器人操作", "递归自我改进"]
 AWARDS_ZH = [
     "冠军，REAL-I 真实世界具身智能学习挑战赛，IEEE ICRA 2026",
     "冠军，Earth Rover Challenge，IEEE ICRA 2025",
@@ -98,11 +98,11 @@ AWARDS_ZH = [
     "最佳论文奖，RoDGE Workshop，IEEE/RSJ IROS 2025（GBPP）",
     "福布斯中国 30 Under 30（2014）",
 ]
-PERSON_DESC_ZH = ("新加坡国立大学计算机科学博士生（CLeAR 实验室，导师 Harold Soh），研究机器人导航、空间记忆与具身智能。"
+PERSON_DESC_ZH = ("新加坡国立大学计算机科学博士生（CLeAR 实验室，导师 Harold Soh），研究机器人操作、导航与智能体自我改进。"
                   "ICRA 2026 REAL-I 挑战赛与 ICRA 2025 Earth Rover Challenge 冠军。")
 PERSON_DESC = (
     "PhD candidate in Computer Science at the National University of Singapore (CLeAR Lab, advised by "
-    "Harold Soh), working on robot navigation, spatial memory and embodied AI. Champion of REAL-I at "
+    "Harold Soh), working on manipulation, navigation and self-improving robotic agents. Champion of REAL-I at "
     "ICRA 2026 and the Earth Rover Challenge at ICRA 2025."
 )
 
@@ -531,18 +531,45 @@ def L2(en, zh):
     return '<span lang="en">%s</span><span lang="zh-Hans">%s</span>' % (en, zh)
 
 
-def render_pubs(selected_only, root):
+def render_home_pubs():
+    """Keep the homepage compact, with the title linking straight to the paper."""
+    rows = []
+    for pub in PUBS:
+        if not pub.get("selected"):
+            continue
+        links = pub.get("links") or {}
+        url = next((links[key] for key in ("arxiv", "PDF", "paper", "project")
+                    if links.get(key) and links[key] != "#"), None)
+        if not url:
+            raise ValueError("Missing selected publication link for " + pub["title"])
+        venue = pub.get("venueShort") or pub["venue"]
+        if str(pub["year"]) not in venue:
+            venue += " " + str(pub["year"])
+        venue = html.escape(venue)
+        if pub.get("venueShort") == "Under review":
+            venue = "arXiv %s · %s" % (pub["year"], L2("Under review", "审稿中"))
+        award = ""
+        if pub.get("award"):
+            award = '<span class="award">%s</span>' % L2(
+                html.escape(pub["award"]), html.escape(pub.get("awardZh") or pub["award"]))
+        rows.append(
+            '<div class="publication"><a class="paper" href="%s">%s</a>'
+            '<span class="venue">%s</span>%s</div>' % (
+                attr(url), html.escape(pub["title"]), venue, award))
+    return "\n".join(rows)
+
+
+def render_pubs(root):
     """Mirror of renderPublications()/pubLinkButtons() in js/main.js (keep in sync)."""
     labels = {"arxiv": "arXiv", "paper": L2("Paper", "论文"), "code": L2("Code", "代码"),
               "project": L2("Project", "项目"), "video": L2("Video", "视频"), "blog": L2("Blog", "博客")}
     icons = {"arxiv": "fas fa-file-lines", "paper": "fas fa-file-pdf", "code": "fab fa-github",
              "project": "fas fa-globe", "video": "fas fa-video", "blog": "fas fa-pen-nib"}
-    pubs = [p for p in PUBS if p.get("selected")] if selected_only else PUBS
     out, last_year = [], None
-    for i, p in enumerate(pubs):
+    for i, p in enumerate(PUBS):
         pid = "pub-%d" % i
         authors = html.escape(p["authors"], quote=False).replace(NAME, '<strong class="pub-me">%s</strong>' % NAME, 1)
-        year_header = '<div class="pub-year">%s</div>' % p["year"] if (not selected_only and p["year"] != last_year) else ""
+        year_header = '<div class="pub-year">%s</div>' % p["year"] if p["year"] != last_year else ""
         last_year = p["year"]
         btns = []
         for k, url in (p.get("links") or {}).items():
@@ -570,7 +597,8 @@ def render_pubs(selected_only, root):
 
 def apply_pubs(rel, selected_only, root):
     doc = read(rel)
-    block = "<!-- seo:pubs:start -->\n%s\n<!-- seo:pubs:end -->" % render_pubs(selected_only, root)
+    entries = render_home_pubs() if selected_only else render_pubs(root)
+    block = "<!-- seo:pubs:start -->\n%s\n<!-- seo:pubs:end -->" % entries
     if PUBS_RE.search(doc):
         new = PUBS_RE.sub(lambda m: block, doc, count=1)
     else:
@@ -667,7 +695,7 @@ def build_llms(pages_desc):
     selected = [p for p in PUBS if p.get("selected")]
     L = ["# Jiaming Wang", "",
          "> Jiaming Wang is a PhD candidate in Computer Science at the National University of Singapore (NUS), "
-         "advised by Harold Soh, working on robot navigation, spatial memory and embodied AI. With team NUS-CLEAR "
+         "advised by Harold Soh, working on manipulation, navigation and self-improving robotic agents. With team NUS-CLEAR "
          "he won the REAL-I Challenge at ICRA 2026 and the Earth Rover Challenge at ICRA 2025. This site is his "
          "academic homepage; every page is bilingual (English / 中文).", "",
          "Jiaming Wang is a common name. This Jiaming Wang is the robotics researcher at NUS (School of Computing, "
@@ -734,7 +762,7 @@ def bump_assets():
     """Cache-busting: point every page's css/js links at a fresh ?v= value."""
     import time
     v = time.strftime("%Y%m%d%H%M")
-    pat = re.compile(r'(css/styles\.css|css/tailwind\.css|js/main\.js|js/robot-sim\.js)(\?v=[A-Za-z0-9]+)?"')
+    pat = re.compile(r'(css/home\.css|css/styles\.css|css/tailwind\.css|js/main\.js|js/robot-sim\.js)(\?v=[A-Za-z0-9]+)?"')
     files = ["index.html"] + sorted(str(p.relative_to(ROOT)) for p in (ROOT / "pages").glob("*.html")) + \
         sorted(str(p.relative_to(ROOT)) for p in (ROOT / "pages" / "blog").glob("*.html"))
     for rel in files:

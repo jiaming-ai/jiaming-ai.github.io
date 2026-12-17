@@ -4,7 +4,7 @@
         "title": "A Survey of Agentic Robotics: Toward Continual Self-Improvement",
         "authors": "Jiaming Wang, Yuhua Jiang, Zhengcheng Shen, Harold Soh",
         "venue": "Preprints.org",
-        "venueShort": "Preprint 2026",
+        "venueShort": "Preprints.org 2026",
         "links": {
             "paper": "https://www.preprints.org/manuscript/202610.2747",
             "PDF": "agentic-robotics/agentic-robotics-survey.pdf",
@@ -61,7 +61,7 @@
     },
     {
         "year": 2026,
-        "title": "CROSS: Change-Robust Online Spatial-Semantic Topological Mapping",
+        "title": "Change-Robust Online Topological Memory for Long-Term Relocalization and Semantic Navigation",
         "authors": "Jiaming Wang, Jizhuo Chen, Diwen Liu, Atharva Ghotavadekar, Jiaxuan Da, Linh Kästner, Harold Soh",
         "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
         "venueShort": "NeurIPS 2026",
@@ -70,18 +70,21 @@
             "project": "https://jiaming.im/CROSS/"
         },
         "selected": true,
-        "bibtex": "@inproceedings{wang2026cross,\n  title={CROSS: Change-Robust Online Spatial-Semantic Topological Mapping},\n  author={Wang, Jiaming and Chen, Jizhuo and Liu, Diwen and Ghotavadekar, Atharva and Da, Jiaxuan and K{\\\"a}stner, Linh and Soh, Harold},\n  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},\n  year={2026}\n}",
+        "bibtex": "@inproceedings{wang2026cross,\n  title={Change-Robust Online Topological Memory for Long-Term Relocalization and Semantic Navigation},\n  author={Wang, Jiaming and Chen, Jizhuo and Liu, Diwen and Ghotavadekar, Atharva and Da, Jiaxuan and K{\\\"a}stner, Linh and Soh, Harold},\n  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},\n  year={2026}\n}",
         "award": null
     },
     {
         "year": 2026,
-        "title": "SCOPE: Control-Ready Uncertainty for Trajectory Diffusion",
-        "authors": "Zhiwei Xue, Kam Jia Yue, Jinhang Qiu, Yifeng Cheng, Ege Gursoy, Jiaming Wang, Vincent Bonnet, Harold Soh",
+        "title": "Control-Ready Uncertainty for Trajectory Diffusion",
+        "authors": "Zhiwei Xue, Jia Yue Kam, Jinhang Qiu, Yifeng Cheng, Ege Gursoy, Jiaming Wang, Vincent Bonnet, Harold Soh",
         "venue": "Conference on Robot Learning (CoRL)",
-        "venueShort": "CoRL 2026",
-        "links": {},
+        "venueShort": "CoRL 2026 · Spotlight",
+        "links": {
+            "arxiv": "https://arxiv.org/abs/2610.12431",
+            "project": "https://zackaxue.github.io/SCOPE-project-page/"
+        },
         "selected": true,
-        "bibtex": "@inproceedings{xue2026scope,\n  title={SCOPE: Control-Ready Uncertainty for Trajectory Diffusion},\n  author={Xue, Zhiwei and Yue, Kam Jia and Qiu, Jinhang and Cheng, Yifeng and Gursoy, Ege and Wang, Jiaming and Bonnet, Vincent and Soh, Harold},\n  booktitle={Conference on Robot Learning (CoRL)},\n  year={2026}\n}",
+        "bibtex": "@inproceedings{xue2026scope,\n  title={Control-Ready Uncertainty for Trajectory Diffusion},\n  author={Xue, Zhiwei and Yue, Kam Jia and Qiu, Jinhang and Cheng, Yifeng and Gursoy, Ege and Wang, Jiaming and Bonnet, Vincent and Soh, Harold},\n  booktitle={Conference on Robot Learning (CoRL)},\n  year={2026}\n}",
         "award": null
     },
     {

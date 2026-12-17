@@ -8,7 +8,8 @@ A clean, modern academic-style personal website built for GitHub Pages.
 jiaming/
 ├── index.html              # Academic-style homepage
 ├── css/
-│   └── styles.css         # All CSS styles
+│   ├── home.css           # Homepage typography and layout
+│   └── styles.css         # Interior pages
 ├── js/
 │   └── main.js            # JavaScript functionality
 ├── data/                  # JSON data files
@@ -27,10 +28,8 @@ jiaming/
 
 ## ✨ Features
 
-- **Frontier-robotics theme**: Dark "mission control" look by default (cyan sensor glow, blueprint grid, mono HUD labels) with a light "lab blueprint" alternative
-- **Interactive hero simulation** (`js/robot-sim.js`): a robot explores an unseen world with a spinning LiDAR, builds a topological map online with loop closures, and drives to wherever visitors click; pauses off-screen and respects `prefers-reduced-motion`
-- **Motion & interaction**: scroll reveals, count-up stats, typewriter tagline, cursor-following card spotlights, 3D tilt on research cards, scroll progress bar
-- **Side Navigation**: Sticky mission-control rail for desktop/tablet, compact top bar on mobile
+- **Homepage**: A short biography, four research projects and linked publications. The homepage uses `css/home.css`, local fonts and a vector name seal. Workshops and teaching are in the disclosure below the publication list.
+- **Interior pages**: The research, writing, biography and contact pages retain the sidebar, mobile navigation and light/dark themes.
 - **Data-Driven**: Publications stored in JSON for easy updates
 - **Dark/Light Theme**: Toggle with localStorage persistence
 - **English / 中文**: Site-wide language switch (nav footer, mobile top bar, blog buttons). Remembered in localStorage, `?lang=zh` / `?lang=en` forces a language, and first-time visitors whose browser language is Chinese start in 中文
@@ -39,7 +38,7 @@ jiaming/
 ## 🔧 How to Update Content
 
 ### Publications
-Edit `data/publications.json`:
+Edit `data/publications.json`, then run `python3 tools/seo/build.py`. Mark homepage papers with `"selected": true` and provide an arXiv, PDF, paper or project link. The homepage uses `venueShort` and displays any awards below the title.
 ```json
 {
     "year": 2024,
@@ -125,7 +124,7 @@ It is idempotent (stdlib only) and refreshes:
 - **`zh/`, the Chinese edition**: a generated, Chinese-only twin of every main page, blog post and Robotics 101 lesson (`/zh/pages/about.html` is the twin of `/pages/about.html`). **Never edit `zh/` by hand**: author the bilingual English-tree page, then rebuild
 
 - `<!-- seo:start --> … <!-- seo:end -->` in every public page's `<head>`: canonical URL, Open Graph / Twitter card, schema.org JSON-LD (Person, WebSite, BlogPosting, ScholarlyArticle, Course, breadcrumbs)
-- the prerendered publication list inside `#publications-list` (`index.html`, `pages/research.html`) so crawlers that don't run JavaScript still see the papers (`js/main.js` swaps in the identical live list)
+- the prerendered publication list inside `#publications-list` (`index.html`, `pages/research.html`) so crawlers that don't run JavaScript still see the papers (the homepage uses compact linked titles, while the research page also offers authors, BibTeX and project links)
 - `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `feed.xml`
 
 Other pages (`ecrom/`, the `md2img` tool) have no Chinese edition. To add a new page to the Chinese edition, include it in `CORE_PAGES` / the blog cards / `robotics101/`.
@@ -150,7 +149,7 @@ cd tools/tailwind && npm install && npm run build   # writes ../../css/tailwind.
 
 ## ♻️ Cache busting
 
-`python3 tools/seo/build.py --bump` bumps the `?v=` query on every page's css/js links and rebuilds (so the `zh/` twins pick it up too). Every page links `css/styles.css`, `css/tailwind.css`, `js/main.js` (and `js/robot-sim.js` on the homepage) with a `?v=` query string.
+`python3 tools/seo/build.py --bump` bumps the `?v=` query on every page's css/js links and rebuilds (so the `zh/` twins pick it up too). This covers the homepage stylesheet and the shared assets on the interior pages.
 When you change CSS or JS, bump that version on all pages so visitors never get new HTML paired with a stale cached stylesheet:
 
 ```bash
@@ -188,11 +187,8 @@ Edit CSS variables in `css/styles.css`:
 }
 ```
 
-### Profile Photo
-Replace the placeholder in `index.html`:
-```html
-<img src="path/to/your/photo.jpg" alt="Your Name" class="profile-photo">
-```
+### Name seal
+The homepage displays `assets/img/jiaming-seal.svg` after the name. The original portrait remains available for the biography and search metadata.
 
 ### Contact Information
 Update links in `index.html` header section and footer.
