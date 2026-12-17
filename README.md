@@ -28,7 +28,7 @@ jiaming/
 
 ## ✨ Features
 
-- **Homepage**: A short biography, a research question, four linked research directions and selected publications. The homepage uses `css/home.css`, local fonts and a vector name seal. Workshops and teaching are in the disclosure below the publication list.
+- **Homepage**: A short biography, a research question, four linked research directions and selected publications. The homepage uses `css/home.css`, local fonts and a vector name seal. Awards, teaching and workshops follow the publication list.
 - **Interior pages**: The research, writing, biography and contact pages retain the sidebar, mobile navigation and light/dark themes.
 - **Data-Driven**: Publications stored in JSON for easy updates
 - **Dark/Light Theme**: Toggle with localStorage persistence
