@@ -550,21 +550,34 @@ def home_authors(byline):
 
 
 def home_recognition(pub):
-    """Keep the year separate from conference names and omit preprint labels."""
+    """Show the year in the venue line, retaining workshop and spotlight details."""
     venue = pub.get("venueShort") or pub["venue"]
-    parts = []
-    if not re.search(r"arxiv|preprint|under review", venue, re.I):
-        venue = re.sub(r"\s*\b%s\b" % pub["year"], "", venue).strip()
-        parts.append('<span class="venue">%s</span>' % html.escape(venue))
+    year = str(pub["year"])
+    time = f"<time>{year}</time>"
+    if not venue or re.search(r"arxiv|preprint|under review", venue, re.I):
+        parts = [time]
+    else:
+        if year not in venue:
+            venue = f"{venue} {year}"
+        label = html.escape(venue).replace(year, time, 1)
+        parts = [f'<span class="venue">{label}</span>']
     if pub.get("award"):
         label = L2(html.escape(pub["award"]), html.escape(pub.get("awardZh") or pub["award"]))
         if pub.get("awardUrl"):
             parts.append('<a class="award" href="%s">%s</a>' % (attr(pub["awardUrl"]), label))
         else:
             parts.append('<span class="award">%s</span>' % label)
-    if not parts:
-        return ""
     return '<div class="recognition">%s</div>' % ' <span aria-hidden="true">·</span> '.join(parts)
+
+
+def home_thumbnail(image):
+    """Prefer a demo clip when available and respect reduced motion."""
+    still = f'<img class="thumbnail" src="{attr(image)}" alt="" loading="lazy" decoding="async">'
+    clip = Path(image).with_suffix(".gif")
+    if not (ROOT / clip).is_file():
+        return still
+    return (f'<picture><source media="(prefers-reduced-motion: no-preference)" '
+            f'srcset="/{attr(clip.as_posix())}">{still}</picture>')
 
 
 def render_home_pubs():
@@ -583,21 +596,18 @@ def render_home_pubs():
             raise ValueError("Missing thumbnail for " + pub["title"])
         actions = []
         if links.get("project"):
-            actions.append('<a href="%s">%s</a>' % (attr(links["project"]), L2("Project", "项目")))
+            actions.append('<a href="%s">%s</a>' % (attr(links["project"]), L2("Website", "网站")))
         actions.append('<a href="%s">%s</a>' % (attr(paper), L2("Paper", "论文")))
         title = html.escape(pub["title"])
         authors = home_authors(pub["authors"])
-        recognition = home_recognition(pub)
-        if recognition:
-            recognition = f"    {recognition}\n"
         rows.append(
             f'<article class="publication">\n'
-            f'  <img class="thumbnail" src="{attr(image)}" alt="" loading="lazy" decoding="async">\n'
-            f'  <time>{pub["year"]}</time>\n'
+            f'  {home_thumbnail(image)}\n'
             f'  <div class="entry">\n'
             f'    <h3><a class="paper" href="{attr(paper)}">{title}</a></h3>\n'
             f'    <div class="authors">{authors}</div>\n'
-            f'{recognition}    <div class="resources">{" ".join(actions)}</div>\n'
+            f'    {home_recognition(pub)}\n'
+            f'    <div class="resources">{" ".join(actions)}</div>\n'
             f'  </div>\n'
             f'</article>')
     return "\n".join(rows)

@@ -159,7 +159,7 @@ main {
 
 .publication {
   display: grid;
-  grid-template-columns: 9.5rem 1fr auto;
+  grid-template-columns: 9.5rem 1fr;
   align-items: start;
   gap: 1.5rem;
   padding: 1.4rem 0;
@@ -199,13 +199,6 @@ main {
 
 .paper:hover, .paper:focus-visible {
   color: var(--cinnabar);
-}
-
-.publication time {
-  grid-column: 3;
-  grid-row: 1;
-  color: var(--secondary);
-  font-variant-numeric: tabular-nums;
 }
 
 .authors {
@@ -303,7 +296,7 @@ html[lang="zh-Hans"] :is(#focus, .bio) {
   }
 
   .publication {
-    grid-template-columns: min(19vw, 8.5rem) 1fr auto;
+    grid-template-columns: min(19vw, 8.5rem) 1fr;
     gap: 1rem;
   }
 
@@ -327,10 +320,14 @@ html[lang="zh-Hans"] :is(#focus, .bio) {
     font-size: .92rem;
   }
 
-  .thumbnail {
+  .publication > :is(picture, .thumbnail) {
     float: left;
     width: min(23vw, 7.5rem);
     margin: .15rem .85rem .4rem 0;
+  }
+
+  picture .thumbnail {
+    margin-top: 0;
   }
 
   .entry {
@@ -340,11 +337,6 @@ html[lang="zh-Hans"] :is(#focus, .bio) {
   .publication h3 {
     font-size: 1rem;
     overflow-wrap: anywhere;
-  }
-
-  .publication time {
-    float: right;
-    margin-left: .65rem;
   }
 
   .authors, .recognition, .resources {
