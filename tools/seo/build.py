@@ -829,8 +829,7 @@ def bump_assets():
     import time
     v = time.strftime("%Y%m%d%H%M")
     pat = re.compile(r'(css/pages\.css|js/pages\.js|css/home\.css|css/styles\.css|css/tailwind\.css|js/main\.js|js/robot-sim\.js)(\?v=[A-Za-z0-9]+)?"')
-    files = ["index.html"] + sorted(str(p.relative_to(ROOT)) for p in (ROOT / "pages").glob("*.html")) + \
-        sorted(str(p.relative_to(ROOT)) for p in (ROOT / "pages" / "blog").glob("*.html"))
+    files = ZH_SOURCES + ["pages/blog/_template.html"]
     for rel in files:
         doc = read(rel)
         write(rel, pat.sub(lambda m: '%s?v=%s"' % (m.group(1), v), doc))

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <filter id="bleed" x="-15%" y="-25%" width="130%" height="150%">
+      <feTurbulence baseFrequency=".016 .022" numOctaves="5" seed="8" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="59" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+    <linearGradient id="wash" x1="0" y1="0" x2=".2" y2=".94">
+      <stop stop-color="#354442"/>
+      <stop offset=".45" stop-color="#58605a" stop-opacity=".49"/>
+      <stop offset="1" stop-color="#686f65" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="mist">
+      <stop stop-color="#455251"/>
+      <stop offset=".65" stop-color="#566261" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#697267" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#bleed)">
+    <ellipse fill="url(#mist)" cx="553" cy="8" rx="512" ry="232" opacity=".65"/>
+    <g fill="url(#wash)">
+      <path opacity=".74" d="M43 192 Q115 178 150 157 T216 143 Q242 152 311 103 T398 76 Q435 96 511 39 T662 -43 V245 H43Z"/>
+      <path d="M180 299 Q252 288 326 223 T422 172 Q447 185 489 142 T563 97 L658 32 V357 H180Z"/>
+      <path opacity=".8" d="M352 402 Q442 358 470 307 T540 253 Q564 260 655 157 V433 H352Z"/>
+    </g>
+  </g>
+</svg>

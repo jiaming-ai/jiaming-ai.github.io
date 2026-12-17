@@ -11,6 +11,27 @@
   font: 100%/1.55 'DM Sans', system-ui, sans-serif;
 }
 
+/* Keep the ink in the paper margin and let it scroll away with the header. */
+@media screen and (forced-colors: none) {
+  :root::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(42vw, 37.5rem);
+    aspect-ratio: 4 / 3;
+    background: url("../assets/img/ink-wash.svg") no-repeat center / contain;
+    opacity: .085;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  :root[data-theme="dark"]::before {
+    filter: invert(1);
+    opacity: .055;
+  }
+}
+
 html:not([data-site-lang="zh"]) [lang="zh-Hans"],
 html[data-site-lang="zh"] [lang="en"] {
   display: none;
@@ -84,7 +105,8 @@ nav a {
 
 .social {
   width: 100%;
-  gap: 1.3rem;
+  gap: .4rem clamp(.65rem, 4vw, 1.3rem);
+  flex-wrap: wrap;
 }
 
 .affiliation, .venue {
