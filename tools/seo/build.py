@@ -594,7 +594,7 @@ def apply_navigation(rel):
     if rel == "agentic-robotics/index.html":
         active = "research"
     items = []
-    for key, en, zh in (("research", "Research", "研究"), ("blog", "Writing", "随笔"),
+    for key, en, zh in (("research", "Research", "研究"), ("blog", "Blog", "博客"),
                         ("about", "About", "关于"), ("contact", "Contact", "联系")):
         current = ' aria-current="page"' if key == active else ''
         items.append(f'<a href="{root}pages/{key}.html"{current}>{L2(en, zh)}</a>')
@@ -647,7 +647,7 @@ def render_pubs(root, selected_only):
             if url:
                 actions.append(f'<a href="{href(url)}">{L2(en, zh)}</a>')
         if not selected_only:
-            for key, en, zh in (("blog", "Essay", "随笔"), ("video", "Video", "视频")):
+            for key, en, zh in (("blog", "Blog", "博客"), ("video", "Video", "视频")):
                 if links.get(key):
                     actions.append(f'<a href="{href(links[key])}">{L2(en, zh)}</a>')
             if pub.get("bibtex"):
