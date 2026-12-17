@@ -116,23 +116,17 @@
 <section class="hero">
   <div class="hero-grid">
     <div>
-      <div class="eyebrow mono" style="color:var(--accent);font-size:13px">ROBOTICS · EMBODIED AI · 101</div>
-      <h1><span class="grad">Robotics</span> for Beginners</h1>
+      <h1><span data-lang="en">Robotics for Beginners</span><span data-lang="zh">具身智能入门</span></h1>
       <p class="lede">
-        <span data-lang="zh">一门面向大学生与深度爱好者的具身智能入门课。从线性代数、概率和李群讲起，一路走到规划、控制、机器人学习、VLA 与 Agentic Robotics。每一个概念都从<b>直觉</b>出发，每一页都可以<b>动手拖一拖</b>。</span>
-        <span data-lang="en">An introduction to robotics and embodied AI for university students and serious enthusiasts. It starts from linear algebra, probability and Lie groups and goes all the way to planning, control, robot learning, VLAs and agentic robotics. Every concept starts from <b>intuition</b>, and every page is something you can <b>drag around</b>.</span>
+        <span data-lang="zh">机器人看到一只杯子，怎么知道手该伸到哪里？在 140 节交互课里，动手试试从坐标变换、运动规划到机器人学习的每一步。</span>
+        <span data-lang="en">A robot sees a cup. How does it know where to reach? Explore the math behind perception, motion and learning in 140 interactive lessons.</span>
       </p>
       <div class="cta-row">
         <a class="btn primary" href="part1/index.html"><span data-lang="zh">从 Part I 开始 →</span><span data-lang="en">Start with Part I →</span></a>
-        <a class="btn" href="part1/1-3-matrix-as-transformation.html"><span data-lang="zh">先体验一节：矩阵即变换</span><span data-lang="en">Try a lesson: Matrices as Transformations</span></a>
+        <a class="btn" href="part1/1-3-matrix-as-transformation.html"><span data-lang="zh">试试矩阵变换</span><span data-lang="en">Try a matrix transformation</span></a>
         <a class="btn" href="#map"><span data-lang="zh">课程地图</span><span data-lang="en">Course map</span></a>
       </div>
-      <div class="lesson-meta">
-        <span class="chip"><span data-lang="zh">中英双语</span><span data-lang="en">Bilingual (中文 / EN)</span></span>
-        <span class="chip"><span data-lang="zh">8 个部分</span><span data-lang="en">8 parts</span></span>
-        <span class="chip"><span data-lang="zh">Part I–VI：140 节交互课</span><span data-lang="en">Parts I–VI: 140 interactive lessons</span></span>
-        <span class="chip"><span data-lang="zh">免费 · 无需安装</span><span data-lang="en">Free · runs in the browser</span></span>
-      </div>
+      <p class="cap"><span data-lang="zh">中英双语，免费在浏览器中学习。</span><span data-lang="en">Free in English and Chinese. All you need is a browser.</span></p>
     </div>
     <div class="hero-fig">
       <div class="canvas-wrap" id="hero-canvas"></div>
@@ -143,16 +137,8 @@
 
 <!-- ============ WHY ============ -->
 <section class="section" id="why">
-  <div class="kicker"><span data-lang="zh">缘起</span><span data-lang="en">Motivation</span></div>
-  <h2><span data-lang="zh">为什么要做这门课</span><span data-lang="en">Why this course exists</span></h2>
-  <div data-lang="zh">
-    <p>具身智能正在飞速发展：VLA 模型、世界模型、人形机器人、会使用工具的机器人智能体……但真正想入门的人很快会撞上两堵墙。一堵是<b>数学</b>：雅可比、协方差、SE(3)、李代数、KKT……教科书写得严谨却抽象，读完公式仍然"看不见"它在做什么。另一堵是<b>知识的碎片化</b>：经典机器人学、状态估计、优化、深度学习、强化学习各自有一套语言，散落在不同的课程和论文里。</p>
-    <p>这门课想做的，是一条<b>连贯的路</b>：先用可交互的图把核心数学变成直觉，再用同一套语言串起经典方法和学习方法，最后读懂并参与最前沿的研究。</p>
-  </div>
-  <div data-lang="en">
-    <p>Embodied AI is moving fast: VLA models, world models, humanoids, robot agents that use tools. Anyone who tries to get in soon hits two walls. The first is <b>math</b>: Jacobians, covariances, SE(3), Lie algebras, KKT conditions. Textbooks are rigorous but abstract, and you can follow every formula without ever <em>seeing</em> what it does. The second is <b>fragmentation</b>: classical robotics, state estimation, optimization, deep learning and RL each speak their own language, scattered across courses and papers.</p>
-    <p>This course aims to be one <b>coherent path</b>. First, interactive figures turn the core math into intuition. Then the same language ties classical and learning-based methods together. Finally, you will be able to read and take part in frontier research.</p>
-  </div>
+  <h2><span data-lang="zh">为什么做这门课</span><span data-lang="en">Why I built this course</span></h2>
+  <p><span data-lang="zh">我想把公式和机器人的动作放在一起讲。先拖动箭头，看看矩阵怎样改变网格。再用同一个变换，把相机里的坐标换算成机械臂能用的坐标。</span><span data-lang="en">I wanted to put the equations next to the robot’s movements. Drag an arrow to see how a matrix changes a grid. Then use that same transformation to turn a camera measurement into a point a robot arm can reach.</span></p>
 </section>
 
 <!-- ============ PHILOSOPHY ============ -->

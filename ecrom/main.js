@@ -1,5 +1,7 @@
 (function () {
   'use strict';
+  const zh = document.documentElement.dataset.siteLang === 'zh';
+  const tr = (en, cn) => zh ? cn : en;
   const E = window.ECROM, W = window.WORLD;
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -53,11 +55,11 @@
       },
     };
     const S = { A: null, B: null };
-    const META = { A: ['Dining table', 'A'], B: ['Kitchen island', 'B'] };
+    const META = { A: [tr('Dining table', '餐桌'), 'A'], B: [tr('Kitchen island', '厨房岛台'), 'B'] };
     const panels = {};
     ['A', 'B'].forEach(k => {
       const d = document.createElement('div'); d.className = 'surf';
-      d.innerHTML = `<h4>${META[k][0]}</h4><div class="sub" id="sub${k}"></div><div class="trav" id="trav${k}"></div><div class="rowlabel"><span>traversal 1</span><span>10</span></div><svg class="curve" viewBox="0 0 320 120" preserveAspectRatio="none"></svg>`;
+      d.innerHTML = `<h4>${META[k][0]}</h4><div class="sub" id="sub${k}"></div><div class="trav" id="trav${k}"></div><div class="rowlabel"><span>${tr('traversal 1', '第 1 次')}</span><span>10</span></div><svg class="curve" viewBox="0 0 320 120" preserveAspectRatio="none"></svg>`;
       host.appendChild(d); panels[k] = d;
       const trav = $('#trav' + k, d);
       for (let i = 0; i < 10; i++) {
@@ -98,7 +100,7 @@
         });
         const post = E.posterior(h, 'ecrom'), noexp = E.posterior(h, 'noexp');
         res[k] = { ecrom: post.mean, noexp: noexp.mean, count: E.count(h), exp: E.exposedCount(h) };
-        $('#sub' + k, p).innerHTML = `<b>${res[k].count}</b> detector response${res[k].count === 1 ? '' : 's'} in <b>${res[k].exp}</b> exposed traversal${res[k].exp === 1 ? '' : 's'}`;
+        $('#sub' + k, p).innerHTML = zh ? `可观察 ${res[k].exp} 次，检测到 ${res[k].count} 次` : `<b>${res[k].count}</b> detector response${res[k].count === 1 ? '' : 's'} in <b>${res[k].exp}</b> exposed traversal${res[k].exp === 1 ? '' : 's'}`;
         const svg = $('svg.curve', p); svg.innerHTML = '';
         // axis
         el('line', { x1: 0, y1: 113, x2: 320, y2: 113, stroke: '#d8d3c6' }, svg);
@@ -108,19 +110,19 @@
         el('path', { d: path, fill: 'none', stroke: css('--ours'), 'stroke-width': 2.2, 'vector-effect': 'non-scaling-stroke' }, svg);
         const mxp = post.mean / 0.6 * 320;
         el('line', { x1: mxp, y1: 4, x2: mxp, y2: 112, stroke: css('--det'), 'stroke-dasharray': '4 3', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }, svg);
-        const lab = el('text', { x: Math.min(mxp + 4, 250), y: 14, 'font-size': 10, fill: css('--det') }, svg); lab.textContent = 'mean ' + post.mean.toFixed(3);
+        const lab = el('text', { x: Math.min(mxp + 4, 250), y: 14, 'font-size': 10, fill: css('--det') }, svg); lab.textContent = tr('mean ', '均值 ') + post.mean.toFixed(3);
       });
       // comparison table
       const rows = [
-        ['ECROM (posterior mean θ̂)', 'ecrom', 3, true],
-        ['Without exposure term (c = 1)', 'noexp', 3, false],
-        ['Detection count', 'count', 0, false],
+        [tr('ECROM (posterior mean θ̂)', 'ECROM（后验均值）'), 'ecrom', 3, true],
+        [tr('Without exposure term (c = 1)', '忽略观察机会'), 'noexp', 3, false],
+        [tr('Detection count', '检测次数'), 'count', 0, false],
       ];
-      let html = '<tr><th>Score</th><th>Dining table</th><th>Kitchen island</th><th>Searches first</th></tr>';
+      let html = zh ? '<tr><th>评分</th><th>餐桌</th><th>岛台</th><th>先看哪里</th></tr>' : '<tr><th>Score</th><th>Dining table</th><th>Kitchen island</th><th>Searches first</th></tr>';
       rows.forEach(([name, key, dp, ours]) => {
         const a = res.A[key], b = res.B[key];
         const tie = Math.abs(a - b) < (key === 'count' ? 0.5 : 0.004);
-        const first = tie ? 'tie' : (a > b ? 'Dining table' : 'Kitchen island');
+        const first = tie ? tr('tie', '相同') : (a > b ? tr('Dining table', '餐桌') : tr('Kitchen island', '厨房岛台'));
         const mx = Math.max(a, b, 1e-9);
         const cell = (v, win) => `<td class="v ${win ? 'win' : ''}">${v.toFixed(dp)}<span class="mini ${ours ? 'ours' : ''}" style="width:${Math.round(v / (key === 'count' ? 6 : 0.3) * 70)}px"></span></td>`;
         html += `<tr><td>${name}</td>${cell(a, !tie && a > b)}${cell(b, !tie && b > a)}<td class="${tie ? 'muted' : 'win'}">${first}</td></tr>`;
@@ -139,19 +141,24 @@
   /* ------------------------------------------------------------------ Method stepper */
   (function () {
     const steps = [
-      { img: 'assets/overview_a.png', eq: 'supports <i>j</i> ∈ 𝒥,  views <i>u</i> = (place <i>a</i>, direction ψ)',
+      { img: '/ecrom/assets/overview_a.png', eq: 'supports <i>j</i> ∈ 𝒥,  views <i>u</i> = (place <i>a</i>, direction ψ)',
         d: 'Repeated RGB-D traversals are organised into a sparse place–view atlas on the CROSS keyframe graph. Coloured lines are the traversals; black nodes are graph places. Depth is voxelised into surface supports.' },
-      { img: 'assets/overview_b.png', eq: '<i>c<sub>je</sub></i> = |{ ξ ∈ 𝒮<sub><i>j</i></sub> : ξ ∈ Ω<sub><i>e</i></sub> }| / |𝒮<sub><i>j</i></sub>|',
+      { img: '/ecrom/assets/overview_b.png', eq: '<i>c<sub>je</sub></i> = |{ ξ ∈ 𝒮<sub><i>j</i></sub> : ξ ∈ Ω<sub><i>e</i></sub> }| / |𝒮<sub><i>j</i></sub>|',
         d: 'For each traversal, the opportunity of a support is the fraction of its voxels that returned depth within detection range. Here, one traversal: blue patches were exposed, everything else was not seen. This is computed once and does not depend on the query.' },
-      { img: 'assets/overview_c.png', eq: '<i>p</i>(θ<sub><i>j</i></sub> | 𝓗<sub><i>j</i></sub>, <i>q</i>) ∝ θ<sup>α₀−1</sup>(1−θ)<sup>β₀−1</sup> ∏<sub><i>e</i></sub> [ 1 + θ <i>c<sub>je</sub></i> ( Λ(<i>r<sub>je</sub></i>) − 1 ) ]',
+      { img: '/ecrom/assets/overview_c.png', eq: '<i>p</i>(θ<sub><i>j</i></sub> | 𝓗<sub><i>j</i></sub>, <i>q</i>) ∝ θ<sup>α₀−1</sup>(1−θ)<sup>β₀−1</sup> ∏<sub><i>e</i></sub> [ 1 + θ <i>c<sub>je</sub></i> ( Λ(<i>r<sub>je</sub></i>) − 1 ) ]',
         d: 'Given any text query, OWLv2 scores the stored frames; the highest localised score per support and traversal becomes r, and the calibrated ratio Λ turns it into evidence. The posterior mean is the search prior, shown as orange heat on the map.' },
-      { img: 'assets/overview_d.png', eq: '<i>u</i>* = argmax<sub><i>u</i></sub> Σ<sub><i>j</i></sub> <i>b<sub>j</sub></i> <i>c<sub>j</sub></i>(<i>u</i>) / ( <i>C<sub>G</sub></i>(cur, <i>u</i>) + <i>d</i><sub>0</sub> )',
+      { img: '/ecrom/assets/overview_d.png', eq: '<i>u</i>* = argmax<sub><i>u</i></sub> Σ<sub><i>j</i></sub> <i>b<sub>j</sub></i> <i>c<sub>j</sub></i>(<i>u</i>) / ( <i>C<sub>G</sub></i>(cur, <i>u</i>) + <i>d</i><sub>0</sub> )',
         d: 'The robot (blue start) greedily picks the executable view that exposes the most belief per meter, verifies, and updates the belief after every look. The green square is where the route currently ends; the red star is the target.' },
     ];
     const btns = $$('#steplist button');
     function show(i) {
       btns.forEach((b, k) => b.setAttribute('aria-selected', k === i));
-      $('#stepimg').src = steps[i].img; $('#stepeq').innerHTML = steps[i].eq; $('#stepdesc').textContent = steps[i].d;
+      $('#stepimg').src = steps[i].img; $('#stepeq').innerHTML = steps[i].eq; $('#stepdesc').textContent = tr(steps[i].d, [
+        '在 CROSS 关键帧图上记录每次经过的位置与视角，再从深度数据提取表面分块。',
+        '蓝色表示在检测范围内观测到的表面。观察机会由这些体素所占的比例决定。',
+        '收到查询后，结合检测响应与每次的观察机会，估计各处出现目标的概率。',
+        '根据单位行程能观察到的概率质量选择下一个视角。每次观察后重新规划。'
+      ][i]);
     }
     btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
     show(0);
@@ -161,7 +168,9 @@
   (function () {
     const cv = $('#world'); if (!cv) return;
     const ctx = cv.getContext('2d');
-    const { supports, views, start } = W;
+    const { views, start } = W;
+    const locations = ['餐桌', '厨房岛台', '沙发边桌', '书桌', '书架', '台面', '电视柜', '玄关凳'];
+    const supports = W.supports.map((item, i) => ({...item, name: tr(item.name, locations[i])}));
     let mode = 'ecrom', target = 3, st;
     const prior = m => m === 'ecrom' ? E.normalize(supports.map(s => E.posterior(s.hist, 'ecrom').mean))
       : m === 'count' ? E.normalize(supports.map(s => E.count(s.hist) + 0.05)) : supports.map(() => 1 / supports.length);
@@ -182,11 +191,11 @@
       return s;
     }
     function table() {
-      const names = { ecrom: 'ECROM', count: 'Detection count', cov: 'Coverage' };
-      let html = '<tr><th>Prior</th><th>Route</th><th>Views</th></tr>';
+      const names = { ecrom: 'ECROM', count: tr('Detection count', '检测次数'), cov: tr('Coverage', '覆盖范围') };
+      let html = zh ? '<tr><th>先验</th><th>行程</th><th>视角数</th></tr>' : '<tr><th>Prior</th><th>Route</th><th>Views</th></tr>';
       const res = ['ecrom', 'count', 'cov'].map(m => [m, silent(m)]);
       const best = Math.min(...res.filter(r => r[1].ok).map(r => r[1].dist));
-      res.forEach(([m, s]) => { html += `<tr><td>${names[m]}</td><td class="v ${s.ok && s.dist === best ? 'win' : ''}">${s.ok ? (s.dist / E.PX_PER_M).toFixed(1) + ' m' : 'not found'}</td><td class="v">${s.n}</td></tr>`; });
+      res.forEach(([m, s]) => { html += `<tr><td>${names[m]}</td><td class="v ${s.ok && s.dist === best ? 'win' : ''}">${s.ok ? (s.dist / E.PX_PER_M).toFixed(1) + ' m' : tr('not found', '未找到')}</td><td class="v">${s.n}</td></tr>`; });
       $('#s-cmp').innerHTML = html;
     }
     function draw() {
@@ -222,7 +231,13 @@
       ctx.beginPath(); ctx.arc(st.cur.x, st.cur.y, 9, 0, 7); ctx.fillStyle = css('--ours'); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
       ctx.beginPath(); ctx.arc(start.x, start.y, 4, 0, 7); ctx.fillStyle = '#e8b10c'; ctx.fill();
       const info = $('#s-info');
-      if (st.done) info.innerHTML = st.ok ? `Found <b>${supports[target].name}</b> after <b>${(st.dist / E.PX_PER_M).toFixed(1)} m</b> and <b>${st.n}</b> views.` : `Stopped after ${st.n} views without finding it.`;
+      if (zh) {
+        const dist = (st.dist / E.PX_PER_M).toFixed(1);
+        const goal = supports[target].name;
+        info.textContent = st.done ?
+          (st.ok ? `在${goal}找到目标，共走了 ${dist} 米，检查了 ${st.n} 个视角。` : `检查了 ${st.n} 个视角，仍未找到。`) :
+          (st.n ? `已检查 ${st.n} 个视角，行程 ${dist} 米，未发现目标。` : `目标位置：${goal}。点击地图可以更换目标。`);
+      } else if (st.done) info.innerHTML = st.ok ? `Found <b>${supports[target].name}</b> after <b>${(st.dist / E.PX_PER_M).toFixed(1)} m</b> and <b>${st.n}</b> views.` : `Stopped after ${st.n} views without finding it.`;
       else info.innerHTML = st.n ? `<b>${st.n}</b> view${st.n > 1 ? 's' : ''}, ${(st.dist / E.PX_PER_M).toFixed(1)} m so far. The failed look discounted nearby supports.` : `Ready. Target: <b>${supports[target].name}</b>. Prior: <b>${{ ecrom: 'ECROM', count: 'detection count', cov: 'coverage' }[mode]}</b>.`;
     }
     let timer = null;
@@ -247,7 +262,7 @@
     // Table 1 of the paper. null = "–"
     const ROWS = [
       ['ECROM (ours)', 'ours', .216, .368, .760, .0287, .587, .381],
-      ['Detection count', '', .148, .318, .659, null, .440, .330],
+      [tr('Detection count', '检测次数'), '', .148, .318, .659, null, .440, .330],
       ['Visit frequency', '', .116, .261, .619, .0811, .433, .299],
       ['Opportunity-normalized count', '', .171, .310, .655, .0773, .467, .310],
       ['PredictiveGraphs-style (Perpetua*)', '', .160, .263, .659, .0302, .533, .339],
@@ -274,7 +289,7 @@
     function build() {
       host.innerHTML = '';
       ROWS.forEach((r, ri) => {
-        if (ri === 8) { const s = document.createElement('div'); s.className = 'sep abl-only'; s.textContent = 'ECROM ablations'; host.appendChild(s); }
+        if (ri === 8) { const s = document.createElement('div'); s.className = 'sep abl-only'; s.textContent = tr('ECROM ablations', 'ECROM 消融实验'); host.appendChild(s); }
         const d = document.createElement('div'); d.className = 'brow ' + r[1] + (r[1] === 'abl' ? ' abl-only' : '');
         d.innerHTML = `<div class="name">${r[0]}</div><div class="track"><div class="fillbar"></div></div><div class="val"></div>`;
         host.appendChild(d);
@@ -282,7 +297,11 @@
     }
     function render() {
       $$('#metric-seg button').forEach((b, i) => b.setAttribute('aria-pressed', i === mi));
-      $('#metric-desc').textContent = M[mi][1];
+      $('#metric-desc').textContent = tr(M[mi][1], [
+        '按目标出现概率排序的平均精度，越高越好。', '排名前五的位置覆盖了多少真实概率，越高越好。',
+        '真实位置得分高于未出现过目标的位置的概率，越高越好。', '出现概率估计的负对数似然，越低越好。',
+        '150 次搜索在 120 米内的成功率，目标不在场的 22 次按失败计算。', '按路径长度加权的搜索成功率，越高越好。'
+      ][mi]);
       const vals = ROWS.map(r => r[2 + mi]).filter(v => v != null);
       const hi = M[mi][2] === 1, mx = Math.max(...vals), mn = Math.min(...vals);
       const best = hi ? mx : mn;
@@ -305,7 +324,7 @@
   /* ------------------------------------------------------------------ Tertile chart */
   (function () {
     const host = $('#tert'); if (!host) return;
-    [['Least observed third', 17, .057], ['Middle third', 16, .020], ['Best observed third', 17, -.001]].forEach(([n, k, v]) => {
+    [[tr('Least observed third', '观察最少'), 17, .057], [tr('Middle third', '观察适中'), 16, .020], [tr('Best observed third', '观察最多'), 17, -.001]].forEach(([n, k, v]) => {
       const d = document.createElement('div'); d.className = 'tcol2';
       d.innerHTML = `<div class="tv">${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(3).replace(/^0/, '')}</div><div class="tb ${v < 0 ? 'neg' : ''}" style="height:2px"></div><div class="small muted" style="margin-top:6px">${n}<br>(${k} queries)</div>`;
       host.appendChild(d);
@@ -316,13 +335,13 @@
   /* ------------------------------------------------------------------ Robot */
   (function () {
     const big = $('#robot-big'); if (!big) return;
-    [['Success rate', '14/15', '10/15', '11/15'], ['Mean travel', '19.4 m', '29.1 m', '29.5 m'], ['Views inspected', '4.7', '9.3', '8.9']].forEach(([t, a, b, c]) => {
+    [[tr('Success rate', '成功率'), '14/15', '10/15', '11/15'], [tr('Mean travel', '平均行程'), '19.4 m', '29.1 m', '29.5 m'], [tr('Views inspected', '检查视角数'), '4.7', '9.3', '8.9']].forEach(([t, a, b, c]) => {
       const d = document.createElement('div'); d.className = 'stat-card';
       d.innerHTML = `<div class="lbl">${t}</div><div class="big">${a}</div><div class="lbl">Detection count ${b} · PredictiveGraphs-style ${c}</div>`; big.appendChild(d);
     });
     const Q = [
-      ['red cup', [3, 25.4], [2, 49.9], [2, 42.2]], ['luncheon meat', [2, 17.7], [0, 17.1], [1, 29.7]],
-      ['headphones', [3, 24.7], [3, 26.8], [3, 26.9]], ['cupcakes', [3, 20.0], [3, 21.5], [3, 23.1]], ['scissors', [3, 9.0], [2, 30.4], [2, 25.6]],
+      [tr('red cup', '红杯子'), [3, 25.4], [2, 49.9], [2, 42.2]], [tr('luncheon meat', '午餐肉'), [2, 17.7], [0, 17.1], [1, 29.7]],
+      [tr('headphones', '耳机'), [3, 24.7], [3, 26.8], [3, 26.9]], [tr('cupcakes', '纸杯蛋糕'), [3, 20.0], [3, 21.5], [3, 23.1]], [tr('scissors', '剪刀'), [3, 9.0], [2, 30.4], [2, 25.6]],
     ];
     const host = $('#qrows');
     Q.forEach(q => {

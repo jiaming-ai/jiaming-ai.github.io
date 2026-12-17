@@ -2,94 +2,25 @@
 
 A clean, modern academic-style personal website built for GitHub Pages.
 
-## 📁 Project Structure
+## Site layout
 
-```
-jiaming/
-├── index.html              # Academic-style homepage
-├── css/
-│   ├── home.css           # Homepage typography and layout
-│   └── styles.css         # Interior pages
-├── js/
-│   └── main.js            # JavaScript functionality
-├── data/                  # JSON data files
-│   ├── publications.json  # Publication list
-│   ├── blog.json         # Blog posts
-│   ├── people.json       # Team members & alumni
-│   ├── projects.json     # Ongoing research projects
-│   ├── teaching.json     # Teaching history
-│   └── awards.json       # Awards & honors
-└── pages/
-    ├── about.html        # About & Two Lives story
-    ├── research.html     # Completed research
-    ├── ongoing-projects.html # Current research & opportunities
-    └── blog.html        # Blog with search
-```
-
-## ✨ Features
-
-- **Homepage**: A short biography, a research question, four linked research directions and selected publications. The homepage uses `css/home.css`, local fonts and a vector name seal. Awards, teaching and workshops follow the publication list.
-- **Interior pages**: The research, writing, biography and contact pages retain the sidebar, mobile navigation and light/dark themes.
-- **Data-Driven**: Publications stored in JSON for easy updates
-- **Dark/Light Theme**: Toggle with localStorage persistence
-- **English / 中文**: Site-wide language switch (nav footer, mobile top bar, blog buttons). Remembered in localStorage, `?lang=zh` / `?lang=en` forces a language, and first-time visitors whose browser language is Chinese start in 中文
-- **Responsive**: Mobile-friendly design with adaptive navigation
+- `index.html` contains the biography, research question, selected publications, awards, teaching and workshops.
+- `pages/research.html` expands on the four research directions and lists every publication in `data/publications.json`.
+- `pages/about.html`, `pages/blog.html` and `pages/contact.html` share the same navigation and footer. Edit their common markup in `tools/seo/build.py`.
+- `css/fonts.css`, `css/home.css` and `css/pages.css` define the typography, layout and interior page styles. The footer theme switch and writing filters use `js/pages.js`.
+- `robotics101/`, `agentic-robotics/`, `ecrom/` and `pages/md2img.html` contain the course, research projects and Markdown tool.
+- `zh/` contains generated Chinese pages. Edit the bilingual sources and rebuild.
 
 ## 🔧 How to Update Content
 
 ### Publications
 Edit `data/publications.json`, then run `python3 tools/seo/build.py`. For homepage papers, set `"selected": true`, provide a local `thumbnail` path under `assets/img/publications/` and link to the arXiv abstract in `links.arxiv` or the publisher’s abstract in `links.paper`. Titles open `links.project` when available and otherwise open the abstract. Use `links.code` for source repositories. For a video preview, place a short GIF beside the static thumbnail with the same base name. Readers who prefer reduced motion see the still image. The homepage shows the venue and year together next to any award. Preprints show just the year. Set `awardUrl` to link the award to its certificate or announcement. Author lists longer than five names expand on click.
-```json
-{
-    "year": 2024,
-    "title": "Your Paper Title",
-    "authors": "Author List",
-    "venue": "Conference/Journal",
-    "links": {
-        "pdf": "link-to-pdf",
-        "code": "link-to-code",
-        "video": "link-to-video"
-    },
-    "bibtex": "bibtex-entry",
-    "type": "past"
-}
-```
 
-### Blog Posts
-Edit `data/blog.json`:
-```json
-{
-    "id": 1,
-    "title": "Post Title",
-    "date": "2024-01-01",
-    "summary": "Brief summary",
-    "tags": ["Tag1", "Tag2"],
-    "content": "HTML content"
-}
-```
+The Research page uses the same rows and adds a citation disclosure for records with BibTeX.
 
-### Teaching
-Edit `data/teaching.json`:
-```json
-{
-    "code": "CS1234",
-    "title": "Course Name",
-    "role": "Teaching Assistant",
-    "semester": "AY2023/24 Semester 1",
-    "institution": "University Name"
-}
-```
+### Writing
 
-### Awards
-Edit `data/awards.json`:
-```json
-{
-    "title": "Award Name",
-    "organization": "Organization",
-    "description": "Description (optional)",
-    "year": 2024
-}
-```
+Copy `pages/blog/_template.html`, fill in both languages and add a matching card to `pages/blog.html` with its date, summaries and tags.
 
 ## 🌐 Languages (EN / 中文)
 
@@ -103,13 +34,10 @@ CSS hides the inactive one, so wrap the *content* of an element (keep the elemen
 
 - `<title data-zh="…">` and `<meta name="description" data-zh="…">` swap the page title / description
 - `<input data-placeholder-zh="…">` swaps a placeholder
-- Typewriter text: one `.typer[data-words]` per language, each inside a `lang`-tagged block
-- Strings built in JS: `L('English', '中文')` returns the bilingual markup, `tt('English', '中文')` a plain string for attributes
 - Publications: add `"awardZh"` next to `"award"` in `data/publications.json`
 - Blog posts keep EN/中文 bodies in `<div data-lang="en|zh">` blocks; the post title comes from `data-title-en` / `data-title-zh` on the `<h1>`. The EN/中文 buttons on blog pages are the same switch as the one in the nav
 - SEO metadata is generated by `tools/seo/build.py` (see *SEO & AI search*); its titles/descriptions come from the bilingual `<title data-zh>` and the English `<meta name="description">`
 - **Chinese edition at `/zh/`**: `<span lang="en">` / `data-lang="en"` elements are dropped to produce a Chinese-only twin; the EN/中文 switch *navigates* between the two URLs (`<link rel="alternate" hreflang>`), visitors whose stored or browser language is Chinese are redirected from an English URL to its twin (`?lang=en` opts out), and crawlers are not redirected
-- Not translated: `ecrom/` (standalone paper page) and the `md2img` tool page body
 
 ## 🔎 SEO & AI search
 
@@ -124,10 +52,9 @@ It is idempotent (stdlib only) and refreshes:
 - **`zh/`, the Chinese edition**: a generated, Chinese-only twin of every main page, blog post and Robotics 101 lesson (`/zh/pages/about.html` is the twin of `/pages/about.html`). **Never edit `zh/` by hand**: author the bilingual English-tree page, then rebuild
 
 - `<!-- seo:start --> … <!-- seo:end -->` in every public page's `<head>`: canonical URL, Open Graph / Twitter card, schema.org JSON-LD (Person, WebSite, BlogPosting, ScholarlyArticle, Course, breadcrumbs)
-- the prerendered publication list inside `#publications-list` (`index.html`, `pages/research.html`) so crawlers that don't run JavaScript still see the papers (the homepage uses compact linked titles, while the research page also offers authors, BibTeX and project links)
+- the prerendered publication list inside `#publications-list` (`index.html`, `pages/research.html`) so crawlers that don't run JavaScript still see the papers (the homepage shows the selected subset)
 - `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `feed.xml`
 
-Other pages (`ecrom/`, the `md2img` tool) have no Chinese edition. To add a new page to the Chinese edition, include it in `CORE_PAGES` / the blog cards / `robotics101/`.
 
 Search-console verification: paste the token Google / Bing give you into `VERIFICATION` at the top of `tools/seo/build.py` and rebuild; it is emitted as a `<meta>` tag on the home page.
 
@@ -138,14 +65,6 @@ Sources of truth: `data/publications.json`, the post cards in `pages/blog.html` 
 **Cloudflare Web Analytics** (cookieless, no consent banner) is on: `CLOUDFLARE_ANALYTICS_TOKEN` at the top of `tools/seo/build.py` adds its beacon to every page, including the `/zh/` twins. Change the token, run `python3 tools/seo/build.py`, then commit and push.
 
 **Google Analytics** is also supported but off: set `ANALYTICS_ID` (a GA4 measurement ID such as `G-ABC123XYZ9`) and rebuild. Visitors from the EEA, UK and Switzerland then start with analytics storage denied (Google Consent Mode; edit `CONSENT_DENIED_REGIONS` to change it). Google is blocked in mainland China, so those visits will not appear in GA.
-
-## 🎨 Tailwind CSS
-
-Pages use a few Tailwind utility classes (`flex`, `mt-8`, `space-y-4`, …). They are precompiled into `css/tailwind.css` (Tailwind 3.4 defaults, about 9 KB) instead of loading the runtime `cdn.tailwindcss.com` script, which was render-blocking and slow. The file is linked **after** `css/styles.css` on purpose: the old runtime script injected its styles last, and that cascade order is preserved. If you add a new utility class to a page, `js/` or `data/`, rebuild and commit the result:
-
-```bash
-cd tools/tailwind && npm install && npm run build   # writes ../../css/tailwind.css
-```
 
 ## ♻️ Cache busting
 
@@ -165,33 +84,18 @@ python3 tools/seo/build.py --bump   # bump ?v= on css/js links, then rebuild eve
 4. Your site will be available at `https://username.github.io/repository`
 
 ### Local Development
-Simply open `index.html` in a browser. For full functionality (JSON loading), use a local server:
-
-```bash
-# Python 3
-python -m http.server 8000
-
-# Then visit http://localhost:8000
-```
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root. Open [the homepage](http://127.0.0.1:8000/) or [Research](http://127.0.0.1:8000/pages/research.html).
 
 ## 🎨 Customization
 
 ### Colors
-Edit CSS variables in `css/styles.css`:
-```css
-:root {
-    --brand: #3fe0ff;      /* main accent (dark theme) */
-    --brand-2: #a78bfa;    /* secondary accent */
-    --signal: #ff8a3d;     /* robot / highlight colour */
-    /* ... plus --sim-* RGB triplets for the hero simulation */
-}
-```
+Edit the custom properties in `css/home.css`. Interior pages also have dark theme overrides in `css/pages.css`.
 
 ### Name seal
 The homepage displays `assets/img/jiaming-seal.svg` after the name. The original portrait remains available for the biography and search metadata.
 
 ### Contact Information
-Update links in `index.html` header section and footer.
+Edit the links in `index.html` and `pages/contact.html`.
 
 ## 📝 License
 

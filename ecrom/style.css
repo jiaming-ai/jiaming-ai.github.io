@@ -1,9 +1,12 @@
+@import url("../css/fonts.css");
+html:not([data-site-lang="zh"]) [lang="zh-Hans"],
+html[data-site-lang="zh"] [lang="en"] {display:none}
 :root{
-  --bg:#fbfaf7; --card:#fff; --ink:#1b2430; --muted:#5d6877; --line:#e7e3da; --soft:#f3f1ea;
+  --bg:#fcfaf5; --card:#fff; --ink:#24221e; --muted:#514e48; --line:#dedad1; --soft:#f3f1ea;
   --ours:#0d8a6a; --ours-soft:#dff3ec; --opp:#2b6cb0; --opp-soft:#dbe8f6; --det:#e4572e; --det-soft:#fde5dc; --strong:#9b1c1c;
-  --base:#9aa5b4; --radius:14px; --shadow:0 1px 2px rgba(20,30,40,.05),0 8px 28px rgba(20,30,40,.06);
-  --serif:"Iowan Old Style","Charter","Palatino Linotype",Georgia,serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --base:#9aa5b4; --radius:5px; --shadow:none;
+  --serif:Newsreader,"Iowan Old Style","Charter","Palatino Linotype",Georgia,serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
@@ -12,8 +15,8 @@ a{color:var(--opp)}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 .narrow{max-width:760px}
-h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
-h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em;font-weight:400}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:400}
 h2{font-size:clamp(1.6rem,3.2vw,2.15rem)}
 h3{font-size:1.25rem}
 p{margin:0 0 1em}
@@ -29,14 +32,14 @@ nav.top .wrap{display:flex;align-items:center;gap:22px;height:52px;overflow-x:au
 nav.top a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500}
 nav.top a:hover{color:var(--ink)}
 nav.top .brand{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:1.05rem;margin-right:auto}
-nav.top .brand span{color:var(--ours)}
+nav.top .brand span,nav.top .switch{color:#a03220}
 
 /* hero */
 header.hero{padding:64px 0 28px;text-align:center}
 .hero .venue{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:.82rem;color:var(--muted);margin-bottom:1.3rem}
 .hero .authors{color:var(--muted);margin:.6rem 0 1.4rem}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:2.2rem}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:.94rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;border:1px solid #a03220;background:#a03220;color:#fff;text-decoration:none;font-weight:600;font-size:.94rem}
 .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
 .btn[aria-disabled=true]{opacity:.55;cursor:default;pointer-events:none}
 .figure{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin:0}
@@ -166,7 +169,7 @@ canvas#world{width:100%;height:auto;border:1px solid var(--line);border-radius:1
 .qcell small{color:var(--muted)}
 .big3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1rem 0}
 
-pre.bib{background:#1b2430;color:#e9edf3;border-radius:12px;padding:16px 18px;overflow:auto;font-size:.85rem;line-height:1.5}
+pre.bib{background:#24221e;color:#e9edf3;border-radius:12px;padding:16px 18px;overflow:auto;font-size:.85rem;line-height:1.5}
 footer{padding:36px 0 60px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
 
 @media (max-width:820px){
@@ -179,4 +182,23 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:.88rem;border-top:1px so
   .robotgrid img{max-height:260px;margin:auto}
   header.hero{padding-top:44px}
   section{padding:48px 0}
+}
+
+/* Let charts and tables size to the available space inside a narrow lab. */
+.simrow > *, .stepper > *, .split > *, .surfaces > *, .big3 > *, .twocol > * { min-width:0 }
+.eq, .lab { overflow-x:auto }
+.controls label { flex-wrap:wrap; max-width:100% }
+.controls input[type=range] { min-width:0; max-width:100% }
+.qrow { overflow-wrap:anywhere }
+@media (max-width:600px) {
+  .big3 { grid-template-columns:1fr }
+  .stat-card { overflow-wrap:anywhere }
+  .stepper, .split, .simrow, .surfaces, .twocol { grid-template-columns:minmax(0,1fr) }
+  .qrow { grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr)) }
+  .lab { padding:14px }
+  table.cmp th, table.cmp td { font-size:.76rem; padding:6px 4px; letter-spacing:0; text-transform:none }
+  .steplist { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .steplist button { min-width:0; padding:8px; overflow-wrap:anywhere }
+  nav.top .wrap { gap:12px; flex-wrap:wrap; height:auto; padding-block:.8rem }
+  nav.top a:not(.brand, .switch, [href="#lab-posterior"], [href="#results"]) { display:none }
 }

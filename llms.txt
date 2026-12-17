@@ -9,11 +9,11 @@ Chinese edition: every main page has a Chinese-only twin under https://jiaming.i
 ## Main pages
 
 - [Home](https://jiaming.im/): Jiaming Wang, PhD candidate at NUS. I study how robots generalize to new tasks and places through navigation, manipulation and self-improvement.
-- [Research and publications](https://jiaming.im/pages/research.html): Research and publications of Jiaming Wang (NUS): open and robust environment representation (CROSS, ECROM) and robust open-world robot policies (GeNIE, VLA post-training, social navigation from video, agentic robotics).
-- [About](https://jiaming.im/pages/about.html): The story of Jiaming Wang: co-founder of iCarsClub (Forbes China 30 Under 30), a gap year studying theology and philosophy at Oxford, and now a PhD candidate in robotics and embodied AI at the National University of Singapore.
-- [Blog](https://jiaming.im/pages/blog.html): Essays by Jiaming Wang on robotics and embodied AI: vision-language-action models, robot memory, world models, π0.6, and lessons from winning ICRA challenges. Bilingual (English / 中文).
+- [Research and publications](https://jiaming.im/pages/research.html): I study how robots learn unfamiliar tasks, manipulate objects and navigate changing environments. Explore my projects and publications.
+- [About](https://jiaming.im/pages/about.html): From building iCarsClub to studying how robots learn at NUS.
+- [Blog](https://jiaming.im/pages/blog.html): Notes from my work on robots, papers I’m reading and lessons from two ICRA challenges.
 - [Robotics for Beginners (course)](https://jiaming.im/robotics101/): Robotics for Beginners: an intuition-first, interactive, bilingual course on the math and methods of robotics and embodied AI — from linear algebra and Lie groups to planning, learning, VLAs and agentic robots.
-- [Contact](https://jiaming.im/pages/contact.html): Contact Jiaming Wang at the National University of Singapore about research collaborations, student opportunities, and robotics and embodied AI.
+- [Contact](https://jiaming.im/pages/contact.html): Contact me at NUS about research collaborations and student projects in robotics.
 
 ## Research projects
 
@@ -23,14 +23,14 @@ Chinese edition: every main page has a Chinese-only twin under https://jiaming.i
 
 ## Blog posts
 
-- [CROSS: Our Most Robust Mapping Yet](https://jiaming.im/pages/blog/cross-tracking.html): Mapping through darkness, glare, fast motion and sharp turns: a 59-second CROSS demo with real robot footage and benchmark comparisons. (2026-10-30)
-- [Your Critic May Learn to Give Up Before Your Robot Learns to Pick Up](https://jiaming.im/pages/blog/critic-curriculum.html): A curriculum shapes the evidence a critic learns from. Train near the frontier of competence so progress remains distinguishable from failure. (2026-10-29)
-- [Robot Policies Need the Right Memory, Not an 8K Context Window](https://jiaming.im/pages/blog/robot-memory.html): RoboTTT, WAM-TTT, and RoboSSM show that long context matters only when history becomes usable state—through task-relevant information, aligned meta-training, and memory matched to its timescale. (2026-07-29)
-- [How We Won IEEE ICRA Robotics Challenges Two Years in a Row](https://jiaming.im/pages/blog/how-to-win.html): Lessons from winning ICRA navigation and manipulation challenges: start from the problem, decompose it from first principles, and test the assumptions that matter. (2026-07-26)
-- [OpenGEN-1: Reconstructing GEN-1 from First Principles](https://jiaming.im/pages/blog/opengen.html): A first-principles reconstruction of GEN-1 as a physical foundation model trained on streams of interaction, with a proposed architecture, objective, data scale, and real-time inference system. (2026-07-26)
-- [VLA Is Not Dead—At Least Not Yet](https://jiaming.im/pages/blog/wam.html): DreamZero and WAM split robot policy learning into future-video prediction and inverse dynamics—opening a powerful path beyond VLA, but at a steep deployment cost. (2026-07-26)
-- [Pi 0.6: Supervised Learning in RL's Clothing](https://jiaming.im/pages/blog/pio06.html): How RECAP reveals that modern RL post-training is fundamentally supervised learning guided by value-based preference signals and environment interaction. (2026-03-14)
-- [CFGRL: The Theory Behind pi0.6*](https://jiaming.im/pages/blog/cfgrl.html): How CFGRL reframes RL policy improvement as optimality-conditioned inference, then implements it via classifier-free guidance at sampling time. (2026-03-14)
+- [Mapping when the lights go out](https://jiaming.im/pages/blog/cross-tracking.html): A 59-second field test of CROSS in darkness, glare and sharp turns. (2026-10-30)
+- [When the critic gives up too soon](https://jiaming.im/pages/blog/critic-curriculum.html): If every attempt fails, how can a robot tell which grasp came closest? (2026-10-29)
+- [What should a robot remember?](https://jiaming.im/pages/blog/robot-memory.html): Three recent papers on which parts of the past help a robot choose its next action. (2026-07-29)
+- [How we won two ICRA challenges](https://jiaming.im/pages/blog/how-to-win.html): What we learned from driving rovers outdoors and training a humanoid to handle car parts. (2026-07-26)
+- [How I would rebuild GEN-1](https://jiaming.im/pages/blog/opengen.html): How I would build a robot model from continuous streams of interaction data. (2026-07-26)
+- [Can video prediction guide a robot?](https://jiaming.im/pages/blog/wam.html): What DreamZero and world action models tell us about the future of VLA policies. (2026-07-26)
+- [How π0.6 learns from experience](https://jiaming.im/pages/blog/pio06.html): A closer look at how RECAP uses value estimates to guide supervised learning. (2026-03-14)
+- [The theory behind π0.6*](https://jiaming.im/pages/blog/cfgrl.html): How CFGRL uses classifier-free guidance to change the actions a policy samples. (2026-03-14)
 
 ## Selected publications
 

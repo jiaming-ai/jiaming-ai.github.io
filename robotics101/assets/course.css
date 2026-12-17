@@ -1,28 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url("../../css/fonts.css");
 
-/* =========================================================
-   Robotics for Beginners — course stylesheet
-   Shares the site's "Frontier Robotics" palette (dark default,
-   light = lab blueprint) and adds a consistent math color code:
-   x / î red, y / ĵ green, z / k̂ blue (RViz convention),
-   the vector of interest amber.
-   ========================================================= */
-
+/* Keep the axis, vector and plot colors distinct from the site palette. */
 :root,
 [data-theme="light"] {
-    --bg: #f3f6fb;
+    --bg: #fcfaf5;
     --bg-2: #ffffff;
-    --bg-3: #eaf0f8;
-    --bg-code: #eef3fa;
-    --fg: #0b1324;
-    --fg-2: #3c4964;
-    --fg-3: #6b7790;
-    --border: #d9e1ee;
-    --border-2: #b9c6dc;
-    --accent: #0b7ea3;
-    --accent-2: #7c3aed;
-    --accent-soft: #e3f2fb;
-    --shadow: 0 10px 30px -18px rgba(15, 40, 80, 0.35);
+    --bg-3: #f6f2e9;
+    --bg-code: #f5f0e8;
+    --fg: #24221e;
+    --fg-2: #514e48;
+    --fg-3: #6e675f;
+    --border: #dedad1;
+    --border-2: #c8beb1;
+    --accent: #a03220;
+    --accent-2: #873323;
+    --accent-soft: #f5e8df;
+    --shadow: none;
 
     /* math color code (also read by the canvas helpers) */
     --c-i: #dc2626;
@@ -44,18 +37,18 @@
 }
 
 [data-theme="dark"] {
-    --bg: #05070d;
-    --bg-2: #0b1120;
-    --bg-3: #0e1629;
-    --bg-code: #0d1528;
-    --fg: #e9eefb;
-    --fg-2: #a7b3cc;
-    --fg-3: #6f7b96;
-    --border: #18223a;
-    --border-2: #283554;
-    --accent: #3fe0ff;
-    --accent-2: #a78bfa;
-    --accent-soft: rgba(63, 224, 255, 0.09);
+    --bg: #1d1b18;
+    --bg-2: #24211e;
+    --bg-3: #312e28;
+    --bg-code: #332e28;
+    --fg: #f3ebdf;
+    --fg-2: #c8c0b5;
+    --fg-3: #b9ac9b;
+    --border: #453e37;
+    --border-2: #635747;
+    --accent: #f79b83;
+    --accent-2: #eca180;
+    --accent-soft: rgba(247, 155, 131, 0.09);
     --shadow: 0 20px 50px -25px rgba(0, 0, 0, 0.9);
 
     --c-i: #f87171;
@@ -88,23 +81,28 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--fg);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
     font-size: 17px;
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4 {
-    font-family: 'Space Grotesk', 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-family: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
     letter-spacing: -0.015em;
     line-height: 1.25;
     color: var(--fg);
 }
 
+h1, h2 {
+    font-family: Newsreader, Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+    font-weight: 400;
+}
+
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-code, kbd, .mono { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 0.88em; }
+code, kbd, .mono { font-family: ui-monospace, ui-monospace, Menlo, monospace; font-size: 0.88em; }
 code { background: var(--bg-code); border: 1px solid var(--border); border-radius: 5px; padding: 0.05em 0.35em; }
 
 button { font: inherit; color: inherit; }
@@ -119,12 +117,12 @@ button { font: inherit; color: inherit; }
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
 }
-.r101-brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-family: 'Space Grotesk', sans-serif; font-weight: 600; white-space: nowrap; }
+.r101-brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-family: 'DM Sans', sans-serif; font-weight: 600; white-space: nowrap; }
 .r101-brand:hover { text-decoration: none; }
 .r101-brand .logo {
     width: 30px; height: 30px; border-radius: 8px;
     display: grid; place-items: center;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    background: var(--accent);
     color: var(--bg); font-size: 14px; font-weight: 700;
 }
 .r101-crumb { color: var(--fg-3); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -165,7 +163,7 @@ button { font: inherit; color: inherit; }
 }
 .r101-side li a:hover { background: var(--bg-3); text-decoration: none; color: var(--fg); }
 .r101-side li a.current { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.r101-side li .num { color: var(--fg-3); font-family: 'JetBrains Mono', monospace; font-size: 12px; min-width: 30px; padding-top: 1px; }
+.r101-side li .num { color: var(--fg-3); font-family: ui-monospace, monospace; font-size: 12px; min-width: 30px; padding-top: 1px; }
 .r101-side li span.soon { color: var(--fg-3); opacity: 0.65; cursor: default; }
 .r101-side .later { color: var(--fg-3); padding: 4px 8px; display: flex; justify-content: space-between; gap: 8px; }
 .r101-side .later .tag { font-size: 10px; border: 1px solid var(--border-2); border-radius: 99px; padding: 0 6px; white-space: nowrap; height: 18px; line-height: 16px; }
@@ -193,7 +191,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- lesson header ---------- */
 .lesson-head { margin-bottom: 28px; }
-.lesson-head .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); letter-spacing: 0.04em; }
+.lesson-head .eyebrow { font-family: ui-monospace, monospace; font-size: 13px; color: var(--accent); letter-spacing: 0.04em; }
 .lesson-head h1 { font-size: clamp(30px, 4.6vw, 44px); margin: 6px 0 10px; }
 .lesson-head .lede { font-size: 1.12em; color: var(--fg-2); margin: 0; }
 .lesson-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -210,7 +208,7 @@ button { font: inherit; color: inherit; }
     padding-top: 18px; border-top: 1px solid var(--border);
 }
 .step > h2 .n {
-    font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent);
+    font-family: ui-monospace, monospace; font-size: 13px; color: var(--accent);
     border: 1px solid var(--accent); border-radius: 6px; padding: 0 7px; position: relative; top: -3px;
 }
 .step h3 { font-size: 20px; margin: 30px 0 8px; }
@@ -244,7 +242,7 @@ button { font: inherit; color: inherit; }
 @media (min-width: 1180px) { .fig.bleed { margin-left: -90px; margin-right: -90px; } }
 .fig-head { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
 .fig-head .fig-title { font-weight: 600; font-size: 14.5px; }
-.fig-head .fig-kind { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); border: 1px solid var(--border-2); border-radius: 5px; padding: 0 6px; }
+.fig-head .fig-kind { font-family: ui-monospace, monospace; font-size: 11px; color: var(--accent); border: 1px solid var(--border-2); border-radius: 5px; padding: 0 6px; }
 .fig-head .spacer { flex: 1; }
 .fig-body { display: grid; grid-template-columns: minmax(0, 1fr); }
 .fig-body.split { grid-template-columns: minmax(0, 1fr) 280px; }
@@ -254,13 +252,13 @@ button { font: inherit; color: inherit; }
 .canvas-wrap { position: relative; width: 100%; background: var(--c-canvas); touch-action: pan-y; }
 .canvas-wrap.no-scroll { touch-action: none; }
 .canvas-wrap canvas { display: block; width: 100%; height: 100%; }
-.canvas-wrap .overlay-label { position: absolute; left: 10px; top: 8px; font-size: 12px; color: var(--fg-3); pointer-events: none; font-family: 'JetBrains Mono', monospace; }
+.canvas-wrap .overlay-label { position: absolute; left: 10px; top: 8px; font-size: 12px; color: var(--fg-3); pointer-events: none; font-family: ui-monospace, monospace; }
 .fig-side { border-left: 1px solid var(--border); padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
 @media (max-width: 760px) { .fig-side { border-left: 0; border-top: 1px solid var(--border); } }
 .fig-body.two > .canvas-wrap + .canvas-wrap { border-left: 1px solid var(--border); }
 .fig-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 14px; }
 .fig-cap { padding: 10px 16px 14px; font-size: 14px; color: var(--fg-2); border-top: 1px solid var(--border); line-height: 1.6; }
-.readout { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2); overflow-wrap: anywhere; }
+.readout { font-family: ui-monospace, monospace; font-size: 13px; color: var(--fg-2); overflow-wrap: anywhere; }
 .readout b { color: var(--fg); font-weight: 600; }
 .katex-live { min-height: 2.4em; font-size: 14px; overflow-x: auto; overflow-y: hidden; }
 
@@ -282,7 +280,7 @@ button { font: inherit; color: inherit; }
 .slider { display: flex; align-items: center; gap: 10px; min-width: 200px; flex: 1 1 220px; max-width: 100%; }
 .slider label { font-size: 13.5px; color: var(--fg-2); min-width: 0; flex: 0 1 auto; }
 .slider input[type=range] { flex: 1; accent-color: var(--accent); min-width: 80px; }
-.slider .val { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; min-width: 44px; text-align: right; color: var(--fg); }
+.slider .val { font-family: ui-monospace, monospace; font-size: 12.5px; min-width: 44px; text-align: right; color: var(--fg); }
 
 /* matrix editor */
 .mat-edit { display: inline-grid; gap: 4px; padding: 6px 10px; position: relative; }
@@ -290,7 +288,7 @@ button { font: inherit; color: inherit; }
 .mat-edit::before { left: 0; border-right: 0; border-radius: 4px 0 0 4px; }
 .mat-edit::after { right: 0; border-left: 0; border-radius: 0 4px 4px 0; }
 .mat-edit input {
-    width: 62px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 14px;
+    width: 62px; text-align: center; font-family: ui-monospace, monospace; font-size: 14px;
     background: var(--bg); color: var(--fg); border: 1px solid var(--border-2); border-radius: 6px; padding: 4px 2px;
     cursor: ew-resize;
 }
@@ -370,14 +368,14 @@ button { font: inherit; color: inherit; }
 /* ---------- landing / overview pages ---------- */
 .hero { padding: 26px 0 8px; }
 .hero h1 { font-size: clamp(34px, 5.5vw, 56px); margin: 6px 0 12px; }
-.hero h1 .grad { background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 .grad { color: var(--fg); }
 .hero .lede { font-size: 1.15em; color: var(--fg-2); max-width: 760px; }
 .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 6px; }
 .cta-row .btn { padding: 8px 16px; font-size: 15px; }
 
 .principles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin: 18px 0; }
 .principle { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; background: var(--bg-2); }
-.principle .pn { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); }
+.principle .pn { font-family: ui-monospace, monospace; font-size: 12px; color: var(--accent); }
 .principle h3 { margin: 4px 0 6px; font-size: 18px; }
 .principle p { margin: 0; color: var(--fg-2); font-size: 15px; line-height: 1.65; }
 
@@ -385,7 +383,7 @@ button { font: inherit; color: inherit; }
 .part-card { border: 1px solid var(--border); border-radius: 14px; background: var(--bg-2); overflow: hidden; }
 .part-card > header { display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
 .part-card .pnum {
-    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px;
+    font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px;
     width: 44px; height: 44px; border-radius: 10px; flex: 0 0 44px;
     display: grid; place-items: center; background: var(--bg-3); color: var(--accent); border: 1px solid var(--border-2);
 }
@@ -401,10 +399,10 @@ button { font: inherit; color: inherit; }
 .chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
 .chapter-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--bg); }
 .chapter-card h4 { margin: 0 0 6px; font-size: 16px; display: flex; gap: 8px; align-items: baseline; }
-.chapter-card h4 .cn { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 13px; }
+.chapter-card h4 .cn { font-family: ui-monospace, monospace; color: var(--accent); font-size: 13px; }
 .chapter-card ol { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.55; }
 .chapter-card li { display: flex; gap: 8px; padding: 2px 0; }
-.chapter-card li .num { font-family: 'JetBrains Mono', monospace; color: var(--fg-3); font-size: 12px; min-width: 32px; padding-top: 2px; }
+.chapter-card li .num { font-family: ui-monospace, monospace; color: var(--fg-3); font-size: 12px; min-width: 32px; padding-top: 2px; }
 .chapter-card li .soon-t { color: var(--fg-3); }
 .chapter-card li .star { color: var(--c-v); font-size: 12px; }
 
@@ -413,7 +411,7 @@ button { font: inherit; color: inherit; }
 
 .anatomy { counter-reset: an; list-style: none; padding: 0 !important; display: grid; gap: 8px; }
 .anatomy li { counter-increment: an; display: flex; gap: 12px; align-items: baseline; }
-.anatomy li::before { content: counter(an); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 0 7px; }
+.anatomy li::before { content: counter(an); font-family: ui-monospace, monospace; font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 0 7px; }
 
 .footer-note { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--fg-3); }
 

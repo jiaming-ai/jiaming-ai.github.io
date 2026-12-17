@@ -1,0 +1,374 @@
+/* Interior pages share the home page's column, seal, type and publication rows. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f3ebdf;
+  --secondary: #c8c0b5;
+  --rule: #453e37;
+  --cinnabar: #f79b83;
+  background: #1d1b18;
+}
+
+html:not([data-site-lang="zh"]) [data-lang="zh"],
+html[data-site-lang="zh"] [data-lang="en"], [hidden] {
+  display: none !important;
+}
+
+.interior {
+  padding-top: clamp(1.65rem, 4.5vh, 3.3rem);
+  overflow-wrap: anywhere;
+}
+
+.masthead {
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.signature {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  color: var(--ink);
+  font: 1.85rem/1 var(--serif);
+  letter-spacing: -.03em;
+}
+
+.signature img {
+  width: .94em;
+  height: .94em;
+  transform: translateY(-.07em) rotate(-3deg);
+}
+
+nav [aria-current] {
+  color: var(--cinnabar);
+  font-weight: 650;
+}
+
+.interior main {
+  margin: clamp(2rem, 6vh, 4rem) 0 3rem;
+}
+
+.interior h1 {
+  display: block;
+  font-size: clamp(2.25rem, 5vw, 3.05rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.interior h2 {
+  font-size: clamp(1.65rem, 4vw, 2rem);
+}
+
+.prose main {
+  max-width: 43rem;
+  margin-inline: auto;
+}
+
+.prose main, .note {
+  line-height: 1.72;
+  font-size: clamp(1.02rem, 2.1vw, 1.11rem);
+}
+
+.prose p, .note p {
+  margin-top: 1em;
+  text-wrap: pretty;
+}
+
+.prose section, .research #publications {
+  margin: 2.3rem 0 0;
+}
+
+.prose h2 + p {
+  margin-top: .55em;
+}
+
+.research #focus {
+  border: 0;
+  padding: 0;
+  margin-top: 1.25rem;
+}
+
+.jump, .next, .email {
+  font-size: 1rem;
+  font-weight: 550;
+}
+
+.jump {
+  display: flex;
+  gap: 1.5rem;
+  margin: 1rem 0 0;
+}
+
+.prose .email {
+  font-size: 1.25rem;
+}
+
+.prose .next {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.35rem;
+  margin-top: 2.3rem;
+}
+
+.research .entry {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.research .resources {
+  flex-wrap: wrap;
+  row-gap: .5rem;
+  color: var(--cinnabar);
+}
+
+.citation[open] {
+  width: 100%;
+}
+
+.citation summary, .note summary {
+  width: fit-content;
+  font-weight: 550;
+  color: var(--cinnabar);
+}
+
+pre, code {
+  font: .92rem/1.55 ui-monospace, monospace;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: var(--ink);
+}
+
+pre {
+  white-space: pre-wrap;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.note {
+  padding: 1em 0;
+  border-top: 1px solid var(--rule);
+}
+
+button, input {
+  font: inherit;
+  color: var(--secondary);
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+button {
+  cursor: pointer;
+  min-height: 2.5rem;
+}
+
+button:hover, button[aria-pressed="true"] {
+  color: var(--cinnabar);
+}
+
+.filters, #blog-categories, .article-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.15rem;
+}
+
+.filters {
+  justify-content: space-between;
+  margin: 1.4rem 0 1rem;
+  font-size: .96rem;
+}
+
+.filters label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#blog-search {
+  padding: .45rem 0;
+  border-bottom: 1px solid var(--secondary);
+  width: min(100%, 15rem);
+  border-radius: 0;
+}
+
+#blog-search::placeholder {
+  color: var(--secondary);
+}
+
+button[aria-pressed="true"] {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+.blog-post-link {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  padding: 1.55rem 0;
+  border-top: 1px solid var(--rule);
+  gap: .4rem 1rem;
+  align-items: baseline;
+  color: var(--ink);
+}
+
+.blog-post-title {
+  font-size: 1.26rem;
+  letter-spacing: -.018em;
+  font-weight: 580;
+  margin: 0 0 .3rem;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.blog-post-summary {
+  color: var(--secondary);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.blog-post-link:hover {
+  text-decoration: none;
+}
+
+.blog-post-link:hover h3 {
+  color: var(--cinnabar);
+  text-decoration: underline;
+}
+
+.article-meta, .blog-post-date {
+  font-size: .94rem;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.article-meta {
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.blog-content {
+  margin-top: 1.8rem;
+}
+
+.blog-content h2 {
+  margin-top: 1.65em;
+}
+
+.blog-content h3, .blog-content h4 {
+  font-size: 1.18em;
+  font-weight: 600;
+  margin: 1.7em 0 .45em;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.blog-content :is(ul, ol) {
+  padding-inline-start: 1.35em;
+}
+
+.blog-content li {
+  margin-bottom: .4em;
+}
+
+.blog-content :is(img, video) {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+.blog-content figure {
+  margin: 1.65em 0;
+}
+
+.blog-content figcaption, .blog-reference {
+  color: var(--secondary);
+  font-size: .9rem;
+  margin-top: .7em;
+}
+
+.blog-content blockquote {
+  margin: 1.5em 0;
+  padding-left: 1.2em;
+  border-left: 2px solid var(--cinnabar);
+}
+
+.blog-content hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2rem auto;
+}
+
+.blog-table-wrap, .blog-equation, .katex-display {
+  overflow-x: auto;
+  padding-block: .4em;
+}
+
+.blog-content table {
+  font-size: .94rem;
+  border-collapse: collapse;
+  line-height: 1.55;
+  min-width: 32rem;
+}
+
+.blog-content :is(td, th) {
+  padding: .65rem;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+html[lang="zh-Hans"] .interior main {
+  line-height: 1.85;
+}
+
+@media (max-width: 52rem) {
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .masthead nav {
+    width: 100%;
+    max-width: 27rem;
+    font-size: .93rem;
+    gap: .3rem .6rem;
+  }
+}
+
+@media (max-width: 38rem) {
+  .masthead nav, .filters, footer {
+    font-size: .87rem;
+  }
+
+  footer {
+    gap: .65rem;
+  }
+
+  #blog-search, #blog-categories {
+    width: 100%;
+  }
+
+  #blog-categories {
+    justify-content: space-between;
+    gap: .3rem;
+  }
+
+  .blog-post-link {
+    grid-template-columns: 1fr;
+    padding: 1.15rem 0;
+  }
+
+  .blog-post-title {
+    font-size: 1.14rem;
+  }
+
+  .interior h1 {
+    font-size: 2.12rem;
+  }
+
+  .prose main, .note {
+    font-size: 1rem;
+  }
+}

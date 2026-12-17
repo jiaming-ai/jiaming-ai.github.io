@@ -1,6 +1,20 @@
 [
     {
         "year": 2026,
+        "title": "WorldSketch: Sketching World Models for Zero-Shot Mobile Manipulation",
+        "authors": "Jiaming Wang",
+        "venue": "arXiv preprint",
+        "venueShort": "arXiv 2026",
+        "links": {
+            "arxiv": "https://arxiv.org/abs/2611.00513"
+        },
+        "selected": false,
+        "bibtex": "@misc{wang2026worldsketchsketchingworldmodels,\n      title={WorldSketch: Sketching World Models for Zero-Shot Mobile Manipulation},\n      author={Jiaming Wang},\n      year={2026},\n      eprint={2611.00513},\n      archivePrefix={arXiv},\n      primaryClass={cs.RO},\n      url={https://arxiv.org/abs/2611.00513},\n}",
+        "award": null,
+        "thumbnail": "assets/img/publications/worldsketch.jpg"
+    },
+    {
+        "year": 2026,
         "title": "A Survey of Agentic Robotics: Toward Continual Self-Improvement",
         "authors": "Jiaming Wang, Yuhua Jiang, Zhengcheng Shen, Harold Soh",
         "venue": "Preprints.org",
@@ -45,6 +59,20 @@
         "bibtex": "@article{wang2026videosocnav,\n  title={Learning Social Navigation from Internet Videos in the Policy State Space},\n  author={Wang, Jiaming and Nguyen, Duc Thang and Chen, Jizhuo and Shcherbyna, Volodymyr and Liu, Diwen and Shen, Zhengcheng and Soh, Harold},\n  journal={arXiv preprint arXiv:2609.37476},\n  year={2026}\n}",
         "award": null,
         "thumbnail": "assets/img/publications/social.jpg"
+    },
+    {
+        "year": 2026,
+        "title": "What Stops Recursive Self-Improvement in Robotics? Lessons from 123 Rounds of Agentic Skill Discovery",
+        "authors": "Jiaming Wang",
+        "venue": "arXiv preprint",
+        "venueShort": "arXiv 2026",
+        "links": {
+            "arxiv": "https://arxiv.org/abs/2609.31760"
+        },
+        "selected": false,
+        "bibtex": "@misc{wang2026stopsrecursiveselfimprovementrobotics,\n      title={What Stops Recursive Self-Improvement in Robotics? Lessons from 123 Rounds of Agentic Skill Discovery},\n      author={Jiaming Wang},\n      year={2026},\n      eprint={2609.31760},\n      archivePrefix={arXiv},\n      primaryClass={cs.RO},\n      url={https://arxiv.org/abs/2609.31760},\n}",
+        "award": null,
+        "thumbnail": "assets/img/publications/rsi.jpg"
     },
     {
         "year": 2026,
@@ -104,7 +132,8 @@
         },
         "selected": false,
         "bibtex": "@article{jiang2026scope,\n  title={SCOPE: Score-Isolated Agentic Optimization for Video World Models},\n  author={Jiang, Yuhua and Wang, Jiaming and Liu, Qingbin and Gao, Feifei},\n  journal={arXiv preprint arXiv:2608.15043},\n  year={2026}\n}",
-        "award": null
+        "award": null,
+        "thumbnail": "assets/img/publications/video-world.jpg"
     },
     {
         "year": 2026,

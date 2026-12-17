@@ -1,45 +1,18 @@
-<!--
-  BLOG POST TEMPLATE
-  ==================
-  To create a new blog post:
-
-  1. Copy this file to pages/blog/your-post-slug.html
-  2. Replace all {{PLACEHOLDERS}} below:
-     - {{POST_TITLE}}     : English title, e.g. "My New Post Title"
-     - {{POST_TITLE_ZH}}  : Chinese title
-     - {{POST_DATE}}      : e.g. "March 14, 2026"
-     - {{POST_DATE_ZH}}   : e.g. "2026年3月14日"
-     - {{POST_TAGS}}      : tags as <span class="blog-tag"><span lang="en">Technical</span><span lang="zh-Hans">技术</span></span>
-                            (技术 Technical, 研究 Research, 职业 Career, 思考 Thoughts)
-     - {{CONTENT_ZH}}     : Chinese version HTML content
-     - {{CONTENT_EN}}     : English version HTML content
-  3. If using math (KaTeX), keep the KaTeX scripts. Otherwise remove them.
-  4. Add a matching entry in pages/blog.html (see example at bottom of this file).
-  5. Put images in assets/img/blog/your-post-slug/
-
-  IMAGE USAGE:
-    <img src="../../assets/img/blog/your-post-slug/image.png" alt="description">
-
-  MATH USAGE (requires KaTeX scripts):
-    Inline:  $x^2$
-    Display: $$\sum_{i=1}^n x_i$$
--->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-zh="{{POST_TITLE_ZH}} - Jiaming Wang">{{POST_TITLE}} - Jiaming Wang</title>
-    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-zh="{{POST_TITLE_ZH}} · 王嘉明">{{POST_TITLE}} · Jiaming Wang</title>
+    <meta name="description" data-zh="{{SUMMARY_ZH}}" content="{{SUMMARY_EN}}">
+    <meta name="theme-color" content="#fcfaf5">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/jiaming-seal.svg">
+    <link rel="stylesheet" href="../../css/home.css?v=20261217e">
+    <link rel="stylesheet" href="../../css/pages.css">
     <script>(function(){var d=document.documentElement,l;try{var p=new URLSearchParams(location.search).get('lang');l=(p==='zh'||p==='en')?p:localStorage.getItem('lang')}catch(e){}if(l!=='zh'&&l!=='en')l=/^zh/i.test(navigator.language||'')?'zh':'en';d.setAttribute('data-site-lang',l);d.lang=l==='zh'?'zh-Hans':'en'})()</script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../../css/styles.css?v=202610100801">
-    <link rel="stylesheet" href="../../css/tailwind.css?v=202610100801">
-    <!-- KaTeX (remove if no math) -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+    <script defer src="../../js/pages.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
         onload="renderMathInElement(document.querySelector('.blog-content'), {
@@ -52,41 +25,15 @@
             throwOnError: false
         });"></script>
 </head>
-<body>
-    <!-- Side Navigation (Desktop/Tablet) -->
-    <nav class="side-nav" id="side-nav-placeholder"></nav>
-
-    <!-- Top Navigation (Mobile) -->
-    <nav class="top-nav fixed top-0 left-0 right-0 z-50 border-b" style="border-color: var(--border); background-color: var(--bg-primary); box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);" id="top-nav-placeholder"></nav>
-
-    <!-- Main Content -->
-    <div class="main-content-with-sidebar blog-page-wrapper">
-        <article class="section-container blog-article">
-
-            <!-- Post header -->
-            <div class="blog-article-header">
-                <a href="../blog.html" class="blog-back-link">
-                    <i class="fas fa-arrow-left"></i> <span lang="en">Back to Blog</span><span lang="zh-Hans">返回博客</span>
-                </a>
-                <h1 class="blog-article-title" data-title-en="{{POST_TITLE}}" data-title-zh="{{POST_TITLE_ZH}}">{{POST_TITLE}}</h1>
-                <div class="blog-article-meta">
-                    <span class="blog-post-date"><span lang="en">{{POST_DATE}}</span><span lang="zh-Hans">{{POST_DATE_ZH}}</span></span>
-                    <div class="blog-post-tags">
-                        {{POST_TAGS}}
-                    </div>
-                </div>
-                <!-- Language toggle -->
-                <div class="blog-lang-toggle">
-                    <button class="blog-lang-btn active" data-target="en" onclick="switchLang('en')">EN</button>
-                    <button class="blog-lang-btn" data-target="zh" onclick="switchLang('zh')">中文</button>
-                </div>
-            </div>
-
-            <!-- Blog content -->
-            <div class="blog-content">
-
+<body class="interior prose essay" id="top">
+<!-- site:header --><!-- /site:header -->
+<main>
+<article class="blog-article">
+<div class="article-meta"><a href="../blog.html"><span lang="en">← Writing</span><span lang="zh-Hans">← 随笔</span></a><span><span lang="en">{{POST_DATE}}</span><span lang="zh-Hans">{{POST_DATE_ZH}}</span></span></div>
+<h1 class="blog-article-title" data-title-en="{{POST_TITLE}}" data-title-zh="{{POST_TITLE_ZH}}">{{POST_TITLE}}</h1>
+<div class="blog-content">
 <!-- Chinese version -->
-<div data-lang="zh" style="display: none;">
+<div data-lang="zh">
 {{CONTENT_ZH}}
 </div>
 
@@ -94,47 +41,10 @@
 <div data-lang="en">
 {{CONTENT_EN}}
 </div>
-
-            </div>
-        </article>
-
-        <!-- Footer -->
-        <footer class="border-t py-8" style="border-color: var(--border); background-color: var(--bg-secondary);">
-            <div class="max-w-7xl mx-auto px-6 text-center">
-                <p style="color: var(--text-secondary);"><span lang="en">&copy; 2025 Jiaming Wang. All rights reserved.</span><span lang="zh-Hans">&copy; 2025 Jiaming Wang。版权所有。</span></p>
-            </div>
-        </footer>
-    </div>
-
-    <script>
-    function getPathPrefix() { return '../../'; }
-    </script>
-    <script src="../../js/main.js?v=202610100801"></script>
+</div>
+<p class="next"><a href="../blog.html"><span lang="en">← All essays</span><span lang="zh-Hans">← 全部随笔</span></a></p>
+</article>
+</main>
+<!-- site:footer --><!-- /site:footer -->
 </body>
 </html>
-
-<!--
-  BLOG LISTING ENTRY (add to pages/blog.html inside #blog-posts-list):
-
-  <a href="blog/your-post-slug.html" class="blog-post-link" data-tags="Tag1,Tag2"
-     data-title-en="English Title"
-     data-title-zh="Chinese Title"
-     data-summary-en="English summary."
-     data-summary-zh="Chinese summary.">
-      <div class="blog-post-card">
-          <div class="blog-post-meta">
-              <span class="blog-post-date">YYYY-MM-DD</span>
-              <div class="blog-post-tags">
-                  <span class="blog-tag"><span lang="en">Tag1</span><span lang="zh-Hans">标签1</span></span>
-                  <span class="blog-tag"><span lang="en">Tag2</span><span lang="zh-Hans">标签2</span></span>
-              </div>
-          </div>
-          <h3 class="blog-post-title"
-              data-lang-en="English Title"
-              data-lang-zh="Chinese Title">English Title</h3>
-          <p class="blog-post-summary"
-             data-lang-en="English summary."
-             data-lang-zh="Chinese summary.">English summary.</p>
-      </div>
-  </a>
--->

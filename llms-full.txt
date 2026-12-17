@@ -18,19 +18,12 @@ Before research, Jiaming was a serial entrepreneur: he studied computing at NUS 
 
 ## Research
 
-**1. Open and robust environment representation**: representations that work across environments, conditions and sensing modalities.
-- CROSS: open-world topological representation and localization (NeurIPS 2026).
-- ECROM: extends CROSS to long-term, open-vocabulary object search (under review).
-- CROSS v2: stereo and monocular-inertial modes, local factor-graph smoothing, cloud support and large-scale operation with GPS (in progress).
-- CROSS-UW: CROSS for underwater environments and multi-session relocalization (in progress).
-- Exploring richer semantic representations inside the CROSS topological framework.
+How can robots generalize reliably in the real world?
 
-**2. Robust robot policies in the open world**: policies that generalize beyond the lab.
-- GeNIE: generalizable in-the-wild navigation; won the Earth Rover Challenge at ICRA 2025 (RA-L).
-- VLA post-training: won the REAL-I Challenge at ICRA 2026, which also brought the lab a US$70,000 humanoid robot.
-- Social navigation from video: learning socially appropriate navigation from large-scale video (under review).
-- Agentic robotics: foundation-model agents that reason, act and improve in robotic systems (survey published).
-- Agentic world models: a VLM builds and reasons over a model of the world instead of directly predicting actions (early results, manipulation and navigation).
+- Agentic robotics and recursive self-improvement (RSI). I study how robots learn from practice with little supervision. WorldSketch models the objects relevant to a task and plans how to move them.
+- Modular navigation. GeNIE separated route planning from terrain assessment. Our rovers drove in seven countries across three continents and won the Earth Rover Challenge at ICRA 2025.
+- Humanoid manipulation. We trained a vision-language-action model for industrial tasks and won the REAL-I Challenge at ICRA 2026.
+- Visual navigation and memory. CROSS helps robots recognize places as conditions change. ECROM lets robots search past observations for objects.
 
 ## Awards and honors
 
@@ -49,9 +42,11 @@ Before research, Jiaming was a serial entrepreneur: he studied computing at NUS 
 
 ## Publications (newest first)
 
+- [WorldSketch: Sketching World Models for Zero-Shot Mobile Manipulation](https://arxiv.org/abs/2611.00513): Jiaming Wang. arXiv preprint, 2026
 - [A Survey of Agentic Robotics: Toward Continual Self-Improvement](https://jiaming.im/agentic-robotics/): Jiaming Wang, Yuhua Jiang, Zhengcheng Shen, Harold Soh. Preprints.org, 2026 (paper: https://www.preprints.org/manuscript/202610.2747)
 - [Retrospective Open-Vocabulary Memory for Long-Term Object Search](https://jiaming.im/ecrom/): Jiaming Wang, Zhiwei Xue, Jizhuo Chen, Shiqi Peng, Harold Soh. arXiv preprint (under review), 2026 (arxiv: https://arxiv.org/abs/2610.00330)
 - [Learning Social Navigation from Internet Videos in the Policy State Space](https://jiaming.im/VideoSocNav/): Jiaming Wang, Duc Thang Nguyen, Jizhuo Chen, Volodymyr Shcherbyna, Diwen Liu, Zhengcheng Shen, Harold Soh. arXiv preprint (under review), 2026 (arxiv: https://arxiv.org/abs/2609.37476)
+- [What Stops Recursive Self-Improvement in Robotics? Lessons from 123 Rounds of Agentic Skill Discovery](https://arxiv.org/abs/2609.31760): Jiaming Wang. arXiv preprint, 2026
 - [How to Better Train VLAs: Lessons Learned From the REAL-I Challenge at ICRA 2026](https://arxiv.org/abs/2609.13679): Jiaming Wang, Jizhuo Chen, Diwen Liu, Wang Song, Qiang Wang, Jie Ren, Chao Fu, Dingkun Zhu, Minchi Ruan, Hongtong Li, Yuhua Jiang, Zhiwei Xue, Yongping Pan, Harold Soh. arXiv preprint, 2026 (ICRA REAL-I Challenge winner) (blog: https://jiaming.im/pages/blog/how-to-win.html)
 - [Change-Robust Online Topological Memory for Long-Term Relocalization and Semantic Navigation](https://jiaming.im/CROSS/): Jiaming Wang, Jizhuo Chen, Diwen Liu, Atharva Ghotavadekar, Jiaxuan Da, Linh Kästner, Harold Soh. Advances in Neural Information Processing Systems (NeurIPS), 2026 (arxiv: https://arxiv.org/abs/2605.02227)
 - [Control-Ready Uncertainty for Trajectory Diffusion](https://zackaxue.github.io/SCOPE-project-page/): Zhiwei Xue, Jia Yue Kam, Jinhang Qiu, Yifeng Cheng, Ege Gursoy, Jiaming Wang, Vincent Bonnet, Harold Soh. Conference on Robot Learning (CoRL), 2026 (arxiv: https://arxiv.org/abs/2610.12431)
@@ -67,14 +62,14 @@ Before research, Jiaming was a serial entrepreneur: he studied computing at NUS 
 
 ## Blog posts
 
-- [CROSS: Our Most Robust Mapping Yet](https://jiaming.im/pages/blog/cross-tracking.html) (2026-10-30; Technical, Research): Mapping through darkness, glare, fast motion and sharp turns: a 59-second CROSS demo with real robot footage and benchmark comparisons.
-- [Your Critic May Learn to Give Up Before Your Robot Learns to Pick Up](https://jiaming.im/pages/blog/critic-curriculum.html) (2026-10-29; Technical, Research): A curriculum shapes the evidence a critic learns from. Train near the frontier of competence so progress remains distinguishable from failure.
-- [Robot Policies Need the Right Memory, Not an 8K Context Window](https://jiaming.im/pages/blog/robot-memory.html) (2026-07-29; Technical, Research): RoboTTT, WAM-TTT, and RoboSSM show that long context matters only when history becomes usable state—through task-relevant information, aligned meta-training, and memory matched to its timescale.
-- [How We Won IEEE ICRA Robotics Challenges Two Years in a Row](https://jiaming.im/pages/blog/how-to-win.html) (2026-07-26; Career, Thoughts): Lessons from winning ICRA navigation and manipulation challenges: start from the problem, decompose it from first principles, and test the assumptions that matter.
-- [OpenGEN-1: Reconstructing GEN-1 from First Principles](https://jiaming.im/pages/blog/opengen.html) (2026-07-26; Technical, Research): A first-principles reconstruction of GEN-1 as a physical foundation model trained on streams of interaction, with a proposed architecture, objective, data scale, and real-time inference system.
-- [VLA Is Not Dead—At Least Not Yet](https://jiaming.im/pages/blog/wam.html) (2026-07-26; Technical, Research): DreamZero and WAM split robot policy learning into future-video prediction and inverse dynamics—opening a powerful path beyond VLA, but at a steep deployment cost.
-- [Pi 0.6: Supervised Learning in RL's Clothing](https://jiaming.im/pages/blog/pio06.html) (2026-03-14; Technical, Research): How RECAP reveals that modern RL post-training is fundamentally supervised learning guided by value-based preference signals and environment interaction.
-- [CFGRL: The Theory Behind pi0.6*](https://jiaming.im/pages/blog/cfgrl.html) (2026-03-14; Technical, Research): How CFGRL reframes RL policy improvement as optimality-conditioned inference, then implements it via classifier-free guidance at sampling time.
+- [Mapping when the lights go out](https://jiaming.im/pages/blog/cross-tracking.html) (2026-10-30; Technical, Research): A 59-second field test of CROSS in darkness, glare and sharp turns.
+- [When the critic gives up too soon](https://jiaming.im/pages/blog/critic-curriculum.html) (2026-10-29; Technical, Research): If every attempt fails, how can a robot tell which grasp came closest?
+- [What should a robot remember?](https://jiaming.im/pages/blog/robot-memory.html) (2026-07-29; Technical, Research): Three recent papers on which parts of the past help a robot choose its next action.
+- [How we won two ICRA challenges](https://jiaming.im/pages/blog/how-to-win.html) (2026-07-26; Career, Thoughts): What we learned from driving rovers outdoors and training a humanoid to handle car parts.
+- [How I would rebuild GEN-1](https://jiaming.im/pages/blog/opengen.html) (2026-07-26; Technical, Research): How I would build a robot model from continuous streams of interaction data.
+- [Can video prediction guide a robot?](https://jiaming.im/pages/blog/wam.html) (2026-07-26; Technical, Research): What DreamZero and world action models tell us about the future of VLA policies.
+- [How π0.6 learns from experience](https://jiaming.im/pages/blog/pio06.html) (2026-03-14; Technical, Research): A closer look at how RECAP uses value estimates to guide supervised learning.
+- [The theory behind π0.6*](https://jiaming.im/pages/blog/cfgrl.html) (2026-03-14; Technical, Research): How CFGRL uses classifier-free guidance to change the actions a policy samples.
 
 ## Course
 

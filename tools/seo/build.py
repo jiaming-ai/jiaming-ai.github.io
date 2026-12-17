@@ -11,7 +11,7 @@ It is idempotent and (re)generates:
     canonical URL, Open Graph / Twitter card, and schema.org JSON-LD
   * a prerendered publication list inside #publications-list (index.html and
     pages/research.html) so crawlers that do not run JavaScript still see the papers;
-    js/main.js replaces it with an identical list once data/publications.json loads
+    both use data/publications.json and work without JavaScript
   * the static Chinese edition of every main page under zh/ (see zh_edition.py): Chinese-only HTML at
     its own URL with canonical + hreflang links, so Chinese pages can be indexed and ranked separately
   * sitemap.xml (with hreflang alternates), robots.txt, llms.txt, llms-full.txt, feed.xml
@@ -220,8 +220,9 @@ def course_pages():
     return sorted(str(p.relative_to(ROOT)) for p in (ROOT / "robotics101").rglob("*.html"))
 
 
-# Pages that get a static Chinese twin under zh/ (the rest, e.g. ecrom/ and the md2img tool, stay English-only)
-ZH_SOURCES = CORE_PAGES + [p["rel"] for p in POSTS] + course_pages()
+# All locally hosted pages have a static Chinese edition.
+ZH_SOURCES = (CORE_PAGES + [p["rel"] for p in POSTS] + course_pages() +
+              ["ecrom/index.html", "agentic-robotics/index.html", "pages/md2img.html"])
 ZH_SET = set(ZH_SOURCES)
 
 
@@ -316,6 +317,9 @@ def page_spec(rel, doc, lang="en"):
         nodes = [{"@type": "AboutPage", "url": url, "name": title, "description": desc, "inLanguage": in_lang,
                   "mainEntity": {"@id": PERSON_ID}, "isPartOf": {"@id": SITE + "/#website"}},
                  person_full(lang), breadcrumb([home_crumb, (T("About", "关于"), url)])]
+    elif rel == "pages/md2img.html":
+        nodes = [{"@type": "WebApplication", "url": url, "name": title, "description": desc,
+                  "inLanguage": in_lang, "applicationCategory": "UtilitiesApplication"}]
     elif rel == "pages/contact.html":
         nodes = [{"@type": "ContactPage", "url": url, "name": title, "description": desc, "inLanguage": in_lang,
                   "mainEntity": person_ref(), "isPartOf": {"@id": SITE + "/#website"}},
@@ -359,14 +363,14 @@ def page_spec(rel, doc, lang="en"):
                      "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf",
                                   "contentUrl": SITE + "/agentic-robotics/agentic-robotics-survey.pdf"}})
         node["sameAs"] = [u for u in node.get("sameAs", []) if u != url]
-        nodes = [node, breadcrumb([home_crumb, ("Research", SITE + "/pages/research.html"), ("Agentic Robotics Survey", url)])]
+        nodes = [node, breadcrumb([home_crumb, (T("Research", "研究"), page_url("pages/research.html", lang)), ("Agentic Robotics Survey", url)])]
         og_type = "article"
     elif rel == "ecrom/index.html":
         pub = next(p for p in PUBS if p["title"].startswith("Retrospective Open-Vocabulary Memory"))
         node = article_node(pub)
         node.update({"url": url, "description": desc})
         node["sameAs"] = [u for u in node.get("sameAs", []) if u != url]
-        nodes = [node, breadcrumb([home_crumb, ("Research", SITE + "/pages/research.html"), ("ECROM", url)])]
+        nodes = [node, breadcrumb([home_crumb, (T("Research", "研究"), page_url("pages/research.html", lang)), ("ECROM", url)])]
         og_type = "article"
     elif rel == "robotics101/index.html":
         course_name = T("Robotics for Beginners", "Robotics for Beginners · 具身智能入门")
@@ -549,7 +553,7 @@ def home_authors(byline):
             '<span class="full">%s</span></summary></details>' % (", ".join(short), full))
 
 
-def home_recognition(pub):
+def home_recognition(pub, root):
     """Show the year in the venue line, retaining workshop and spotlight details."""
     venue = pub.get("venueShort") or pub["venue"]
     year = str(pub["year"])
@@ -564,15 +568,18 @@ def home_recognition(pub):
     if pub.get("award"):
         label = L2(html.escape(pub["award"]), html.escape(pub.get("awardZh") or pub["award"]))
         if pub.get("awardUrl"):
-            parts.append('<a class="award" href="%s">%s</a>' % (attr(pub["awardUrl"]), label))
+            award_url = pub["awardUrl"]
+            if not re.match(r"https?:|/", award_url):
+                award_url = root + award_url
+            parts.append('<a class="award" href="%s">%s</a>' % (attr(award_url), label))
         else:
             parts.append('<span class="award">%s</span>' % label)
     return '<div class="recognition">%s</div>' % ' <span aria-hidden="true">·</span> '.join(parts)
 
 
-def home_thumbnail(image):
+def home_thumbnail(image, root):
     """Prefer a demo clip when available and respect reduced motion."""
-    still = f'<img class="thumbnail" src="{attr(image)}" alt="" loading="lazy" decoding="async">'
+    still = f'<img class="thumbnail" src="{attr(root + image)}" alt="" loading="lazy" decoding="async">'
     clip = Path(image).with_suffix(".gif")
     if not (ROOT / clip).is_file():
         return still
@@ -580,80 +587,90 @@ def home_thumbnail(image):
             f'srcset="/{attr(clip.as_posix())}">{still}</picture>')
 
 
-def render_home_pubs():
-    """Render compact, fully static publication rows for both homepage editions."""
+def apply_navigation(rel):
+    """Keep the masthead and page links usable without JavaScript in both editions."""
+    root = "../" * (len(Path(rel).parts) - 1)
+    active = "blog" if rel.startswith("pages/blog/") else Path(rel).stem
+    if rel == "agentic-robotics/index.html":
+        active = "research"
+    items = []
+    for key, en, zh in (("research", "Research", "研究"), ("blog", "Writing", "随笔"),
+                        ("about", "About", "关于"), ("contact", "Contact", "联系")):
+        current = ' aria-current="page"' if key == active else ''
+        items.append(f'<a href="{root}pages/{key}.html"{current}>{L2(en, zh)}</a>')
+    items.append(f'<a href="/zh/{rel}" data-language="zh" hreflang="zh-Hans" lang="en">中文</a>'
+                 f'<a href="/{rel}?lang=en" data-language="en" hreflang="en" lang="zh-Hans">EN</a>')
+    header = (
+        '<header class="masthead">\n'
+        f'    <a class="signature" href="{root}index.html">Jiaming Wang '
+        f'<img src="{root}assets/img/jiaming-seal.svg" alt="王嘉明" width="32" height="32"></a>\n'
+        f'    <nav>{" ".join(items)}</nav>\n'
+        '</header>')
+    footer = (
+        '<footer>\n'
+        f'    <a href="#top">{L2("Back to top ↑", "回到顶部 ↑")}</a>\n'
+        f'    <button type="button" id="theme" hidden>{L2("Dark mode", "深色模式")}</button>\n'
+        f'    <a href="{root}robotics101/">{L2("Robotics for Beginners", "机器人入门课")}</a>\n'
+        '</footer>')
+    doc = read(rel)
+    for name, content in (("header", header), ("footer", footer)):
+        start, end = f"<!-- site:{name} -->", f"<!-- /site:{name} -->"
+        doc = re.sub(start + ".*?" + end, lambda _: f"{start}\n{content}\n{end}", doc, flags=re.S)
+    write(rel, doc)
+
+
+def render_pubs(root, selected_only):
+    """Use the same titles, recognition and links for selected and full lists."""
+    def href(url):
+        return attr(url if re.match(r"https?:|/", url) else root + url)
+
     rows = []
-    for pub in PUBS:
-        if not pub.get("selected"):
+    for i, pub in enumerate(PUBS):
+        if selected_only and not pub.get("selected"):
             continue
         links = {k: v for k, v in pub["links"].items() if v and v != "#"}
         paper = links.get("arxiv") or links.get("paper")
-        if not paper or re.search(r"arxiv\.org/pdf/|\.pdf(?:[?#]|$)", paper, re.I):
+        if (pub.get("selected") and not paper) or (
+                paper and re.search(r"arxiv\.org/pdf/|\.pdf(?:[?#]|$)", paper, re.I)):
             raise ValueError("Missing paper abstract page for " + pub["title"])
         primary = links.get("project") or paper
-        image = pub.get("thumbnail")
-        if not image or not (ROOT / image).is_file():
-            raise ValueError("Missing thumbnail for " + pub["title"])
-        actions = []
-        if links.get("project"):
-            actions.append('<a href="%s">%s</a>' % (attr(links["project"]), L2("Website", "网站")))
-        if links.get("code"):
-            actions.append('<a href="%s">%s</a>' % (attr(links["code"]), L2("Code", "代码")))
-        actions.append('<a href="%s">%s</a>' % (attr(paper), L2("Paper", "论文")))
         title = html.escape(pub["title"])
-        authors = home_authors(pub["authors"])
+        if primary:
+            title = f'<a class="paper" href="{href(primary)}">{title}</a>'
+        image = pub.get("thumbnail")
+        if (pub.get("selected") and not image) or (image and not (ROOT / image).is_file()):
+            raise ValueError("Missing thumbnail for " + pub["title"])
+        thumbnail = home_thumbnail(image, root) if image else '<span class="no-image" aria-hidden="true"></span>'
+        actions = []
+        for url, en, zh in ((links.get("project"), "Website", "网站"),
+                            (links.get("code"), "Code", "代码"), (paper, "Paper", "论文")):
+            if url:
+                actions.append(f'<a href="{href(url)}">{L2(en, zh)}</a>')
+        if not selected_only:
+            for key, en, zh in (("blog", "Essay", "随笔"), ("video", "Video", "视频")):
+                if links.get(key):
+                    actions.append(f'<a href="{href(links[key])}">{L2(en, zh)}</a>')
+            if pub.get("bibtex"):
+                actions.append(f'<details class="citation"><summary>BibTeX</summary>'
+                               f'<pre id="bibtex-pub-{i}">{html.escape(pub["bibtex"])}</pre></details>')
+        resources = f'<div class="resources">{" ".join(actions)}</div>' if actions else ""
+        anchor = "" if selected_only else f' id="pub-{i}"'
         rows.append(
-            f'<article class="publication">\n'
-            f'  {home_thumbnail(image)}\n'
+            f'<article class="publication"{anchor}>\n'
+            f'  {thumbnail}\n'
             f'  <div class="entry">\n'
-            f'    <h3><a class="paper" href="{attr(primary)}">{title}</a></h3>\n'
-            f'    <div class="authors">{authors}</div>\n'
-            f'    {home_recognition(pub)}\n'
-            f'    <div class="resources">{" ".join(actions)}</div>\n'
+            f'    <h3>{title}</h3>\n'
+            f'    <div class="authors">{home_authors(pub["authors"])}</div>\n'
+            f'    {home_recognition(pub, root)}\n'
+            f'    {resources}\n'
             f'  </div>\n'
             f'</article>')
     return "\n".join(rows)
 
 
-def render_pubs(root):
-    """Mirror of renderPublications()/pubLinkButtons() in js/main.js (keep in sync)."""
-    labels = {"arxiv": "arXiv", "paper": L2("Paper", "论文"), "code": L2("Code", "代码"),
-              "project": L2("Project", "项目"), "video": L2("Video", "视频"), "blog": L2("Blog", "博客")}
-    icons = {"arxiv": "fas fa-file-lines", "paper": "fas fa-file-pdf", "code": "fab fa-github",
-             "project": "fas fa-globe", "video": "fas fa-video", "blog": "fas fa-pen-nib"}
-    out, last_year = [], None
-    for i, p in enumerate(PUBS):
-        pid = "pub-%d" % i
-        authors = html.escape(p["authors"], quote=False).replace(NAME, '<strong class="pub-me">%s</strong>' % NAME, 1)
-        year_header = '<div class="pub-year">%s</div>' % p["year"] if p["year"] != last_year else ""
-        last_year = p["year"]
-        btns = []
-        for k, url in (p.get("links") or {}).items():
-            if not url or url == "#":
-                continue
-            ext = bool(re.match(r"https?:", url))
-            href = url if ext else root + url
-            btns.append('<a href="%s" class="pub-btn"%s><i class="%s"></i>%s</a>' % (
-                attr(href), ' target="_blank" rel="noopener noreferrer"' if ext else "",
-                icons.get(k, "fas fa-link"), labels.get(k, k)))
-        btns.append('<button type="button" class="pub-btn" onclick="showBibtex(\'%s\')"><i class="fas fa-quote-right"></i>BibTeX</button>' % pid)
-        award = ""
-        if p.get("award"):
-            award = '<div class="award-badge"><i class="fas fa-trophy"></i>%s</div>' % L2(
-                html.escape(p["award"], quote=False), html.escape(p.get("awardZh") or p["award"], quote=False))
-        out.append(
-            '%s<article class="pub-entry spotlight"><div class="pub-venue-tag">%s</div><div class="pub-body">'
-            '<div class="pub-title">%s</div><div class="pub-authors">%s</div><div class="pub-venue">%s, %s</div>%s'
-            '<div class="pub-actions">%s</div><pre id="bibtex-%s" class="pub-bibtex" hidden>%s</pre></div></article>' % (
-                year_header, html.escape(p.get("venueShort") or p["venue"], quote=False),
-                html.escape(p["title"], quote=False), authors, html.escape(p["venue"], quote=False), p["year"],
-                award, "".join(btns), pid, html.escape(p["bibtex"], quote=False)))
-    return "\n".join(out)
-
-
 def apply_pubs(rel, selected_only, root):
     doc = read(rel)
-    entries = render_home_pubs() if selected_only else render_pubs(root)
+    entries = render_pubs(root, selected_only)
     block = "<!-- seo:pubs:start -->\n%s\n<!-- seo:pubs:end -->" % entries
     if PUBS_RE.search(doc):
         new = PUBS_RE.sub(lambda m: block, doc, count=1)
@@ -731,19 +748,12 @@ def pub_line(p, full=False):
 
 
 RESEARCH_LINES = """\
-**1. Open and robust environment representation**: representations that work across environments, conditions and sensing modalities.
-- CROSS: open-world topological representation and localization (NeurIPS 2026).
-- ECROM: extends CROSS to long-term, open-vocabulary object search (under review).
-- CROSS v2: stereo and monocular-inertial modes, local factor-graph smoothing, cloud support and large-scale operation with GPS (in progress).
-- CROSS-UW: CROSS for underwater environments and multi-session relocalization (in progress).
-- Exploring richer semantic representations inside the CROSS topological framework.
+How can robots generalize reliably in the real world?
 
-**2. Robust robot policies in the open world**: policies that generalize beyond the lab.
-- GeNIE: generalizable in-the-wild navigation; won the Earth Rover Challenge at ICRA 2025 (RA-L).
-- VLA post-training: won the REAL-I Challenge at ICRA 2026, which also brought the lab a US$70,000 humanoid robot.
-- Social navigation from video: learning socially appropriate navigation from large-scale video (under review).
-- Agentic robotics: foundation-model agents that reason, act and improve in robotic systems (survey published).
-- Agentic world models: a VLM builds and reasons over a model of the world instead of directly predicting actions (early results, manipulation and navigation).
+- Agentic robotics and recursive self-improvement (RSI). I study how robots learn from practice with little supervision. WorldSketch models the objects relevant to a task and plans how to move them.
+- Modular navigation. GeNIE separated route planning from terrain assessment. Our rovers drove in seven countries across three continents and won the Earth Rover Challenge at ICRA 2025.
+- Humanoid manipulation. We trained a vision-language-action model for industrial tasks and won the REAL-I Challenge at ICRA 2026.
+- Visual navigation and memory. CROSS helps robots recognize places as conditions change. ECROM lets robots search past observations for objects.
 """
 
 
@@ -818,7 +828,7 @@ def bump_assets():
     """Cache-busting: point every page's css/js links at a fresh ?v= value."""
     import time
     v = time.strftime("%Y%m%d%H%M")
-    pat = re.compile(r'(css/home\.css|css/styles\.css|css/tailwind\.css|js/main\.js|js/robot-sim\.js)(\?v=[A-Za-z0-9]+)?"')
+    pat = re.compile(r'(css/pages\.css|js/pages\.js|css/home\.css|css/styles\.css|css/tailwind\.css|js/main\.js|js/robot-sim\.js)(\?v=[A-Za-z0-9]+)?"')
     files = ["index.html"] + sorted(str(p.relative_to(ROOT)) for p in (ROOT / "pages").glob("*.html")) + \
         sorted(str(p.relative_to(ROOT)) for p in (ROOT / "pages" / "blog").glob("*.html"))
     for rel in files:
@@ -829,8 +839,10 @@ def bump_assets():
 def main():
     if "--bump" in sys.argv:
         bump_assets()
-    pages = CORE_PAGES + [p["rel"] for p in POSTS] + course_pages() + ["ecrom/index.html", "agentic-robotics/index.html"]
+    pages = ZH_SOURCES
     for rel in pages:
+        if rel.startswith("pages/") or rel == "agentic-robotics/index.html":
+            apply_navigation(rel)
         apply_block(rel)
     apply_pubs("index.html", True, "")
     apply_pubs("pages/research.html", False, "../")

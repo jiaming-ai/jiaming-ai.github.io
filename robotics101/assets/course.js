@@ -5,6 +5,10 @@
   const R = (window.R101 = window.R101 || {});
   const doc = document.documentElement;
   const S = () => window.R101_SYLLABUS;
+  // Older lessons inline a dark fallback. Honor explicit choices on either edition.
+  let preferredTheme;
+  try { preferredTheme = localStorage.getItem('theme'); } catch {}
+  doc.dataset.theme = preferredTheme === 'dark' ? 'dark' : 'light';
 
   /* ---------- event bus ---------- */
   const handlers = {};
@@ -90,7 +94,7 @@
     else if (body.dataset.crumbZh) crumb = L(body.dataset.crumbZh, body.dataset.crumbEn);
     top.innerHTML = `
       <button class="r101-iconbtn r101-menu-btn" aria-label="Menu">☰</button>
-      <a class="r101-brand" href="${root}/index.html"><span class="logo">R</span><span class="name">Robotics for Beginners</span></a>
+      <a class="r101-brand" href="${root}/index.html"><img src="/assets/img/jiaming-seal.svg" width="30" height="30" alt="王嘉明"><span class="name">${L('具身智能入门', 'Robotics for Beginners')}</span></a>
       <span class="r101-crumb">${crumb}</span>
       <span class="spacer"></span>
       <a class="r101-home-link" href="${root}/../index.html">${L('← 主页', '← Home')}</a>

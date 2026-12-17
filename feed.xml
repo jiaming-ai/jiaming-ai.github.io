@@ -8,81 +8,81 @@
   <updated>2026-10-30T00:00:00Z</updated>
   <author><name>Jiaming Wang</name></author>
   <entry>
-    <title>CROSS: Our Most Robust Mapping Yet</title>
+    <title>Mapping when the lights go out</title>
     <link href="https://jiaming.im/pages/blog/cross-tracking.html"/>
     <id>https://jiaming.im/pages/blog/cross-tracking.html</id>
     <updated>2026-10-30T00:00:00Z</updated>
-    <summary>Mapping through darkness, glare, fast motion and sharp turns: a 59-second CROSS demo with real robot footage and benchmark comparisons.</summary>
+    <summary>A 59-second field test of CROSS in darkness, glare and sharp turns.</summary>
     <author><name>Jiaming Wang</name></author>
     <category term="Technical"/>
     <category term="Research"/>
   </entry>
   <entry>
-    <title>Your Critic May Learn to Give Up Before Your Robot Learns to Pick Up</title>
+    <title>When the critic gives up too soon</title>
     <link href="https://jiaming.im/pages/blog/critic-curriculum.html"/>
     <id>https://jiaming.im/pages/blog/critic-curriculum.html</id>
     <updated>2026-10-29T00:00:00Z</updated>
-    <summary>A curriculum shapes the evidence a critic learns from. Train near the frontier of competence so progress remains distinguishable from failure.</summary>
+    <summary>If every attempt fails, how can a robot tell which grasp came closest?</summary>
     <author><name>Jiaming Wang</name></author>
     <category term="Technical"/>
     <category term="Research"/>
   </entry>
   <entry>
-    <title>Robot Policies Need the Right Memory, Not an 8K Context Window</title>
+    <title>What should a robot remember?</title>
     <link href="https://jiaming.im/pages/blog/robot-memory.html"/>
     <id>https://jiaming.im/pages/blog/robot-memory.html</id>
     <updated>2026-07-29T00:00:00Z</updated>
-    <summary>RoboTTT, WAM-TTT, and RoboSSM show that long context matters only when history becomes usable state—through task-relevant information, aligned meta-training, and memory matched to its timescale.</summary>
+    <summary>Three recent papers on which parts of the past help a robot choose its next action.</summary>
     <author><name>Jiaming Wang</name></author>
     <category term="Technical"/>
     <category term="Research"/>
   </entry>
   <entry>
-    <title>How We Won IEEE ICRA Robotics Challenges Two Years in a Row</title>
+    <title>How we won two ICRA challenges</title>
     <link href="https://jiaming.im/pages/blog/how-to-win.html"/>
     <id>https://jiaming.im/pages/blog/how-to-win.html</id>
     <updated>2026-07-26T00:00:00Z</updated>
-    <summary>Lessons from winning ICRA navigation and manipulation challenges: start from the problem, decompose it from first principles, and test the assumptions that matter.</summary>
+    <summary>What we learned from driving rovers outdoors and training a humanoid to handle car parts.</summary>
     <author><name>Jiaming Wang</name></author>
     <category term="Career"/>
     <category term="Thoughts"/>
   </entry>
   <entry>
-    <title>OpenGEN-1: Reconstructing GEN-1 from First Principles</title>
+    <title>How I would rebuild GEN-1</title>
     <link href="https://jiaming.im/pages/blog/opengen.html"/>
     <id>https://jiaming.im/pages/blog/opengen.html</id>
     <updated>2026-07-26T00:00:00Z</updated>
-    <summary>A first-principles reconstruction of GEN-1 as a physical foundation model trained on streams of interaction, with a proposed architecture, objective, data scale, and real-time inference system.</summary>
+    <summary>How I would build a robot model from continuous streams of interaction data.</summary>
     <author><name>Jiaming Wang</name></author>
     <category term="Technical"/>
     <category term="Research"/>
   </entry>
   <entry>
-    <title>VLA Is Not Dead—At Least Not Yet</title>
+    <title>Can video prediction guide a robot?</title>
     <link href="https://jiaming.im/pages/blog/wam.html"/>
     <id>https://jiaming.im/pages/blog/wam.html</id>
     <updated>2026-07-26T00:00:00Z</updated>
-    <summary>DreamZero and WAM split robot policy learning into future-video prediction and inverse dynamics—opening a powerful path beyond VLA, but at a steep deployment cost.</summary>
+    <summary>What DreamZero and world action models tell us about the future of VLA policies.</summary>
     <author><name>Jiaming Wang</name></author>
     <category term="Technical"/>
     <category term="Research"/>
   </entry>
   <entry>
-    <title>Pi 0.6: Supervised Learning in RL's Clothing</title>
+    <title>How π0.6 learns from experience</title>
     <link href="https://jiaming.im/pages/blog/pio06.html"/>
     <id>https://jiaming.im/pages/blog/pio06.html</id>
     <updated>2026-03-14T00:00:00Z</updated>
-    <summary>How RECAP reveals that modern RL post-training is fundamentally supervised learning guided by value-based preference signals and environment interaction.</summary>
+    <summary>A closer look at how RECAP uses value estimates to guide supervised learning.</summary>
     <author><name>Jiaming Wang</name></author>
     <category term="Technical"/>
     <category term="Research"/>
   </entry>
   <entry>
-    <title>CFGRL: The Theory Behind pi0.6*</title>
+    <title>The theory behind π0.6*</title>
     <link href="https://jiaming.im/pages/blog/cfgrl.html"/>
     <id>https://jiaming.im/pages/blog/cfgrl.html</id>
     <updated>2026-03-14T00:00:00Z</updated>
-    <summary>How CFGRL reframes RL policy improvement as optimality-conditioned inference, then implements it via classifier-free guidance at sampling time.</summary>
+    <summary>How CFGRL uses classifier-free guidance to change the actions a policy samples.</summary>
     <author><name>Jiaming Wang</name></author>
     <category term="Technical"/>
     <category term="Research"/>
