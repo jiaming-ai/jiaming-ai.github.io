@@ -1,6 +1,23 @@
 [
     {
         "year": 2026,
+        "title": "LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1",
+        "authors": "Jiaming Wang",
+        "venue": "arXiv preprint",
+        "venueShort": "arXiv 2026",
+        "links": {
+            "arxiv": "https://arxiv.org/abs/2612.40549",
+            "project": "https://jiaming.im/looprua/"
+        },
+        "award": "ICRA PhyRC Challenge Phase 1 winner",
+        "awardUrl": "https://emprise.cs.cornell.edu/phyrc/challenge-2027/#results",
+        "awardZh": "ICRA PhyRC 挑战赛第一阶段冠军",
+        "selected": true,
+        "bibtex": "@misc{wang2026looprua,\n  title={LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1},\n  author={Wang, Jiaming},\n  year={2026},\n  eprint={2612.40549},\n  archivePrefix={arXiv},\n  primaryClass={cs.RO},\n  url={https://arxiv.org/abs/2612.40549}\n}",
+        "thumbnail": "assets/img/publications/looprua.jpg"
+    },
+    {
+        "year": 2026,
         "title": "WorldSketch: Sketching World Models for Zero-Shot Mobile Manipulation",
         "authors": "Jiaming Wang",
         "venue": "arXiv preprint",

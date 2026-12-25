@@ -1,5 +1,13 @@
 [
     {
+        "title": "Phase 1 Champion (1st Place), PhyRC: Physical Robot Caregiving Challenge",
+        "organization": "IEEE ICRA 2027",
+        "description": "LoopRUA: two robots dress a seated manikin in a T-shirt, first of 35 teams in the simulation phase",
+        "year": 2026,
+        "link": "https://emprise.cs.cornell.edu/phyrc/challenge-2027/#results",
+        "image": "assets/img/awards/phyrc-icra27.jpg"
+    },
+    {
         "title": "Champion (1st Place), REAL-I: The 1st Real-world Embodied AI Learning Challenge",
         "organization": "IEEE ICRA 2026",
         "description": "Team NUS-CLEAR: Jiaming Wang, Jizhuo Chen, Diwen Liu; advisor Harold Soh",

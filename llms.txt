@@ -1,6 +1,6 @@
 # Jiaming Wang
 
-> Jiaming Wang is a PhD candidate in Computer Science at the National University of Singapore (NUS), advised by Harold Soh, working on manipulation, navigation and self-improving robotic agents. With team NUS-CLEAR he won the REAL-I Challenge at ICRA 2026 and the Earth Rover Challenge at ICRA 2025. This site is his academic homepage; every page is bilingual (English / 中文).
+> Jiaming Wang is a PhD candidate in Computer Science at the National University of Singapore (NUS), advised by Harold Soh, working on manipulation, navigation and self-improving robotic agents. With team NUS-CLEAR he won the REAL-I Challenge at ICRA 2026 and the Earth Rover Challenge at ICRA 2025. With LoopRUA he won Phase 1 of the PhyRC Challenge at ICRA 2027. This site is his academic homepage; every page is bilingual (English / 中文).
 
 Jiaming Wang is a common name. This Jiaming Wang is the robotics researcher at NUS (School of Computing, CLeAR Lab, Singapore) and a co-founder of iCarsClub. He is recruiting student researchers.
 
@@ -17,6 +17,7 @@ Chinese edition: every main page has a Chinese-only twin under https://jiaming.i
 
 ## Research projects
 
+- [LoopRUA](https://jiaming.im/looprua/): self-improving robot-use agent, winner of PhyRC Challenge Phase 1 (ICRA 2027)
 - [CROSS](https://jiaming.im/CROSS/): change-robust online spatial-semantic topological mapping and relocalization (NeurIPS 2026)
 - [ECROM](https://jiaming.im/ecrom/): retrospective open-vocabulary memory for long-term object search
 - [GeNIE](https://jiaming.im/genie/): generalizable navigation system for in-the-wild environments
@@ -34,6 +35,7 @@ Chinese edition: every main page has a Chinese-only twin under https://jiaming.i
 
 ## Selected publications
 
+- [LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1](https://jiaming.im/looprua/): Jiaming Wang. arXiv preprint, 2026 (ICRA PhyRC Challenge Phase 1 winner)
 - [A Survey of Agentic Robotics: Toward Continual Self-Improvement](https://jiaming.im/agentic-robotics/): Jiaming Wang, Yuhua Jiang, Zhengcheng Shen, Harold Soh. Preprints.org, 2026
 - [Retrospective Open-Vocabulary Memory for Long-Term Object Search](https://jiaming.im/ecrom/): Jiaming Wang, Zhiwei Xue, Jizhuo Chen, Shiqi Peng, Harold Soh. arXiv preprint (under review), 2026
 - [Learning Social Navigation from Internet Videos in the Policy State Space](https://jiaming.im/VideoSocNav/): Jiaming Wang, Duc Thang Nguyen, Jizhuo Chen, Volodymyr Shcherbyna, Diwen Liu, Zhengcheng Shen, Harold Soh. arXiv preprint (under review), 2026

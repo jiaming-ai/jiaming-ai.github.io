@@ -307,7 +307,7 @@ main {
 
 .wins {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
   margin-bottom: 1.4rem;
 }
@@ -415,6 +415,21 @@ html[lang="zh-Hans"] :is(#focus, .bio) {
   nav {
     font-size: .9rem;
     gap: .4rem;
+  }
+}
+
+/* Between phone and desktop the three cards are narrow: put the placing on its own line. */
+@media (min-width: 38.01rem) and (max-width: 60rem) {
+  .wins {
+    gap: 1.25rem;
+  }
+
+  .wins .award {
+    display: block;
+  }
+
+  .wins [aria-hidden] {
+    display: none;
   }
 }
 

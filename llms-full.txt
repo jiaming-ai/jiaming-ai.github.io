@@ -27,6 +27,7 @@ How can robots generalize reliably in the real world?
 
 ## Awards and honors
 
+- Phase 1 champion, PhyRC: Physical Robot Caregiving Challenge, IEEE ICRA 2027
 - Champion, REAL-I: Real-world Embodied AI Learning Challenge, IEEE ICRA 2026
 - Champion, Earth Rover Challenge, IEEE ICRA 2025
 - Best Workshop Paper Prize, WIR-M Workshop, IEEE/RSJ IROS 2025 (TOG)
@@ -42,6 +43,7 @@ How can robots generalize reliably in the real world?
 
 ## Publications (newest first)
 
+- [LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1](https://jiaming.im/looprua/): Jiaming Wang. arXiv preprint, 2026 (ICRA PhyRC Challenge Phase 1 winner) (arxiv: https://arxiv.org/abs/2612.40549)
 - [WorldSketch: Sketching World Models for Zero-Shot Mobile Manipulation](https://arxiv.org/abs/2611.00513): Jiaming Wang. arXiv preprint, 2026
 - [A Survey of Agentic Robotics: Toward Continual Self-Improvement](https://jiaming.im/agentic-robotics/): Jiaming Wang, Yuhua Jiang, Zhengcheng Shen, Harold Soh. Preprints.org, 2026 (paper: https://www.preprints.org/manuscript/202610.2747)
 - [Retrospective Open-Vocabulary Memory for Long-Term Object Search](https://jiaming.im/ecrom/): Jiaming Wang, Zhiwei Xue, Jizhuo Chen, Shiqi Peng, Harold Soh. arXiv preprint (under review), 2026 (arxiv: https://arxiv.org/abs/2610.00330)

@@ -41,7 +41,7 @@ OG_ALT_ZH = "Jiaming Wang，新加坡国立大学机器人与具身智能研究�
 LINKEDIN = "https://www.linkedin.com/in/jiaming-wang-ai/"
 GITHUB = "https://github.com/jiaming-ai"
 # Project pages that live in other repositories but are served from this domain.
-EXTERNAL_PAGES = [SITE + "/CROSS/", SITE + "/VideoSocNav/", SITE + "/genie/"]
+EXTERNAL_PAGES = [SITE + "/looprua/", SITE + "/CROSS/", SITE + "/VideoSocNav/", SITE + "/genie/"]
 # Site-verification meta tags for the home page. Paste the token Google / Bing give you, then rebuild.
 VERIFICATION = {"google-site-verification": "", "msvalidate.01": ""}
 # Cloudflare Web Analytics site token (Cloudflare dashboard > Web Analytics > your site > JS snippet).
@@ -84,6 +84,7 @@ KNOWS_ABOUT = [
     "Robot learning", "Agentic robotics", "World models", "Robotic manipulation", "Recursive self-improvement",
 ]
 AWARDS = [
+    "Phase 1 champion, PhyRC: Physical Robot Caregiving Challenge, IEEE ICRA 2027",
     "Champion, REAL-I: Real-world Embodied AI Learning Challenge, IEEE ICRA 2026",
     "Champion, Earth Rover Challenge, IEEE ICRA 2025",
     "Best Workshop Paper Prize, WIR-M Workshop, IEEE/RSJ IROS 2025 (TOG)",
@@ -93,6 +94,7 @@ AWARDS = [
 KNOWS_ABOUT_ZH = ["机器人学", "具身智能", "机器人导航", "拓扑建图", "视觉重定位", "机器人长期记忆", "物体搜索",
                   "社交导航", "视觉-语言-动作模型", "机器人学习", "智能体机器人", "世界模型", "机器人操作", "递归自我改进"]
 AWARDS_ZH = [
+    "第一阶段冠军，PhyRC 机器人照护挑战赛，IEEE ICRA 2027",
     "冠军，REAL-I 真实世界具身智能学习挑战赛，IEEE ICRA 2026",
     "冠军，Earth Rover Challenge，IEEE ICRA 2025",
     "Workshop 最佳论文奖，WIR-M Workshop，IEEE/RSJ IROS 2025（TOG）",
@@ -100,11 +102,11 @@ AWARDS_ZH = [
     "福布斯中国 30 Under 30（2014）",
 ]
 PERSON_DESC_ZH = ("新加坡国立大学计算机科学博士生（CLeAR 实验室，导师 Harold Soh），研究机器人操作、导航与智能体自我改进。"
-                  "ICRA 2026 REAL-I 挑战赛与 ICRA 2025 Earth Rover Challenge 冠军。")
+                  "ICRA 2027 PhyRC 挑战赛第一阶段、ICRA 2026 REAL-I 挑战赛与 ICRA 2025 Earth Rover Challenge 冠军。")
 PERSON_DESC = (
     "PhD candidate in Computer Science at the National University of Singapore (CLeAR Lab, advised by "
-    "Harold Soh), working on manipulation, navigation and self-improving robotic agents. Champion of REAL-I at "
-    "ICRA 2026 and the Earth Rover Challenge at ICRA 2025."
+    "Harold Soh), working on manipulation, navigation and self-improving robotic agents. Champion of PhyRC Phase 1 at "
+    "ICRA 2027, REAL-I at ICRA 2026 and the Earth Rover Challenge at ICRA 2025."
 )
 
 
@@ -777,7 +779,8 @@ def build_llms(pages_desc):
     L = ["# Jiaming Wang", "",
          "> Jiaming Wang is a PhD candidate in Computer Science at the National University of Singapore (NUS), "
          "advised by Harold Soh, working on manipulation, navigation and self-improving robotic agents. With team NUS-CLEAR "
-         "he won the REAL-I Challenge at ICRA 2026 and the Earth Rover Challenge at ICRA 2025. This site is his "
+         "he won the REAL-I Challenge at ICRA 2026 and the Earth Rover Challenge at ICRA 2025. With LoopRUA he won "
+         "Phase 1 of the PhyRC Challenge at ICRA 2027. This site is his "
          "academic homepage; every page is bilingual (English / 中文).", "",
          "Jiaming Wang is a common name. This Jiaming Wang is the robotics researcher at NUS (School of Computing, "
          "CLeAR Lab, Singapore) and a co-founder of iCarsClub. He is recruiting student researchers.", "",
@@ -789,6 +792,7 @@ def build_llms(pages_desc):
                       ("Robotics for Beginners (course)", "robotics101/index.html"), ("Contact", "pages/contact.html")]:
         L.append("- [%s](%s): %s" % (name, canonical(rel), pages_desc[rel]))
     L += ["", "## Research projects", "",
+          "- [LoopRUA](%s/looprua/): self-improving robot-use agent, winner of PhyRC Challenge Phase 1 (ICRA 2027)" % SITE,
           "- [CROSS](%s/CROSS/): change-robust online spatial-semantic topological mapping and relocalization (NeurIPS 2026)" % SITE,
           "- [ECROM](%s/ecrom/): retrospective open-vocabulary memory for long-term object search" % SITE,
           "- [GeNIE](https://jiaming.im/genie/): generalizable navigation system for in-the-wild environments",
