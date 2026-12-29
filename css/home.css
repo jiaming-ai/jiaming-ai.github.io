@@ -99,8 +99,17 @@ nav, .social, footer, .section-title > a {
   font-weight: 500;
 }
 
+nav {
+  gap: 1.05rem;
+}
+
 nav a {
   color: inherit;
+}
+
+nav [aria-current] {
+  color: var(--cinnabar);
+  font-weight: 650;
 }
 
 .social {
@@ -307,8 +316,8 @@ main {
 
 .wins {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.8rem 1.5rem;
   margin-bottom: 1.4rem;
 }
 
@@ -351,6 +360,15 @@ main {
   font-weight: 500;
 }
 
+.visits {
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.visits b {
+  font-weight: 600;
+}
+
 footer {
   margin-top: 2.25rem;
   padding: 1.25rem 0;
@@ -385,7 +403,7 @@ html[lang="zh-Hans"] :is(#focus, .bio) {
     justify-content: space-between;
     gap: .65rem;
     flex-wrap: wrap;
-    max-width: 24rem;
+    max-width: 29rem;
   }
 
   .publication {
@@ -411,25 +429,21 @@ html[lang="zh-Hans"] :is(#focus, .bio) {
   }
 }
 
-@media (max-width: 22rem) {
+/* On phones, keep the language switch beside the name so all sections fit on one line. */
+@media (max-width: 32rem) {
+  header {
+    position: relative;
+  }
+
   nav {
-    font-size: .9rem;
-    gap: .4rem;
-  }
-}
-
-/* Between phone and desktop the three cards are narrow: put the placing on its own line. */
-@media (min-width: 38.01rem) and (max-width: 60rem) {
-  .wins {
-    gap: 1.25rem;
+    font-size: clamp(.74rem, 3.5vw, .93rem);
+    gap: .2rem;
   }
 
-  .wins .award {
-    display: block;
-  }
-
-  .wins [aria-hidden] {
-    display: none;
+  nav [data-language] {
+    position: absolute;
+    top: .7rem;
+    right: 0;
   }
 }
 

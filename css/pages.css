@@ -38,11 +38,6 @@ html[data-site-lang="zh"] [data-lang="en"], [hidden] {
   transform: translateY(-.07em) rotate(-3deg);
 }
 
-nav [aria-current] {
-  color: var(--cinnabar);
-  font-weight: 650;
-}
-
 .interior main {
   margin: clamp(2rem, 6vh, 4rem) 0 3rem;
 }
@@ -331,7 +326,7 @@ html[lang="zh-Hans"] .interior main {
 
   .masthead nav {
     width: 100%;
-    max-width: 27rem;
+    max-width: 29rem;
     font-size: .93rem;
     gap: .3rem .6rem;
   }
@@ -374,14 +369,14 @@ html[lang="zh-Hans"] .interior main {
 }
 
 /* On phones, keep the language switch beside the name so all sections fit. */
-@media (max-width: 26rem) {
+@media (max-width: 32rem) {
   .masthead {
     position: relative;
   }
 
   .masthead nav {
-    gap: .4rem;
-    font-size: clamp(.83rem, 4.1vw, .93rem);
+    gap: .2rem;
+    font-size: clamp(.74rem, 3.5vw, .93rem);
   }
 
   .masthead [data-language] {

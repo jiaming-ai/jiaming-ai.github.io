@@ -18,6 +18,23 @@
     },
     {
         "year": 2026,
+        "title": "CROSS 2: Multi-Session Mapping with Change-Robust Relocalization",
+        "authors": "Jiaming Wang, Jizhuo Chen, Zhiwei Xue, Volodymyr Shcherbyna, Linh Kästner, Harold Soh",
+        "venue": "arXiv preprint",
+        "venueShort": "arXiv 2026",
+        "links": {
+            "arxiv": "https://arxiv.org/abs/2612.23926",
+            "project": "https://jiaming.im/CROSS/"
+        },
+        "award": "CROSS reached first on the Hilti SLAM live leaderboard, 22 Dec 2026",
+        "awardUrl": "assets/img/awards/hilti-slam-live-2026-12-22.jpg",
+        "awardZh": "CROSS 曾居 Hilti SLAM 实时排行榜第一（2026 年 12 月 22 日）",
+        "selected": true,
+        "bibtex": "@misc{wang2026cross2,\n  title={CROSS 2: Multi-Session Mapping with Change-Robust Relocalization},\n  author={Wang, Jiaming and Chen, Jizhuo and Xue, Zhiwei and Shcherbyna, Volodymyr and K{\\\"a}stner, Linh and Soh, Harold},\n  year={2026},\n  eprint={2612.23926},\n  archivePrefix={arXiv},\n  primaryClass={cs.RO},\n  url={https://arxiv.org/abs/2612.23926}\n}",
+        "thumbnail": "assets/img/publications/cross2.jpg"
+    },
+    {
+        "year": 2026,
         "title": "WorldSketch: Sketching World Models for Zero-Shot Mobile Manipulation",
         "authors": "Jiaming Wang",
         "venue": "arXiv preprint",

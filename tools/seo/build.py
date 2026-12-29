@@ -85,6 +85,7 @@ KNOWS_ABOUT = [
 ]
 AWARDS = [
     "Phase 1 champion, PhyRC: Physical Robot Caregiving Challenge, IEEE ICRA 2027",
+    "Reached first place on the live SLAM leaderboard on 22 December 2026, Hilti x Trimble SLAM Challenge 2026 (CROSS)",
     "Champion, REAL-I: Real-world Embodied AI Learning Challenge, IEEE ICRA 2026",
     "Champion, Earth Rover Challenge, IEEE ICRA 2025",
     "Best Workshop Paper Prize, WIR-M Workshop, IEEE/RSJ IROS 2025 (TOG)",
@@ -95,6 +96,7 @@ KNOWS_ABOUT_ZH = ["机器人学", "具身智能", "机器人导航", "拓扑建�
                   "社交导航", "视觉-语言-动作模型", "机器人学习", "智能体机器人", "世界模型", "机器人操作", "递归自我改进"]
 AWARDS_ZH = [
     "第一阶段冠军，PhyRC 机器人照护挑战赛，IEEE ICRA 2027",
+    "2026 年 12 月 22 日居 Hilti x Trimble SLAM Challenge 2026 实时 SLAM 排行榜第一（CROSS）",
     "冠军，REAL-I 真实世界具身智能学习挑战赛，IEEE ICRA 2026",
     "冠军，Earth Rover Challenge，IEEE ICRA 2025",
     "Workshop 最佳论文奖，WIR-M Workshop，IEEE/RSJ IROS 2025（TOG）",
@@ -608,6 +610,7 @@ def apply_navigation(rel):
         active = "research"
     items = []
     for path, en, zh in (
+            ("index.html", "Home", "首页"),
             ("pages/research.html", "Research", "研究"),
             ("pages/blog.html", "Blog", "博客"),
             ("robotics101/", "Robotics 101", "机器人入门"),
@@ -628,6 +631,7 @@ def apply_navigation(rel):
         f'    <a href="#top">{L2("Back to top ↑", "回到顶部 ↑")}</a>\n'
         f'    <button type="button" id="theme" hidden>{L2("Dark mode", "深色模式")}</button>\n'
         f'    <a href="{root}robotics101/">{L2("Robotics for Beginners", "机器人入门课")}</a>\n'
+        '    <span class="visits" hidden><span lang="en"><b></b> visitors</span><span lang="zh-Hans"><b></b> 位访客</span></span>\n'
         '</footer>')
     doc = read(rel)
     for name, content in (("header", header), ("footer", footer)):
@@ -770,7 +774,7 @@ How can robots generalize reliably in the real world?
 - Agentic robotics and recursive self-improvement (RSI). I study how robots learn from practice with little supervision. WorldSketch models the objects relevant to a task and plans how to move them.
 - Modular navigation. GeNIE separated route planning from terrain assessment. Our rovers drove in seven countries across three continents and won the Earth Rover Challenge at ICRA 2025.
 - Humanoid manipulation. We trained a vision-language-action model for industrial tasks and won the REAL-I Challenge at ICRA 2026.
-- Visual navigation and memory. CROSS helps robots recognize places as conditions change. ECROM lets robots search past observations for objects.
+- Visual navigation and memory. CROSS helps robots recognize places as conditions change, and CROSS 2 adds a fine-tuned geometric foundation model. An adapted CROSS reached first place on the Hilti x Trimble SLAM Challenge live leaderboard on 22 December 2026. ECROM lets robots search past observations for objects.
 """
 
 
@@ -793,7 +797,7 @@ def build_llms(pages_desc):
         L.append("- [%s](%s): %s" % (name, canonical(rel), pages_desc[rel]))
     L += ["", "## Research projects", "",
           "- [LoopRUA](%s/looprua/): self-improving robot-use agent, winner of PhyRC Challenge Phase 1 (ICRA 2027)" % SITE,
-          "- [CROSS](%s/CROSS/): change-robust online spatial-semantic topological mapping and relocalization (NeurIPS 2026)" % SITE,
+          "- [CROSS](%s/CROSS/): change-robust online spatial-semantic topological mapping and relocalization (NeurIPS 2026; CROSS 2: arXiv 2612.23926)" % SITE,
           "- [ECROM](%s/ecrom/): retrospective open-vocabulary memory for long-term object search" % SITE,
           "- [GeNIE](https://jiaming.im/genie/): generalizable navigation system for in-the-wild environments",
           "", "## Blog posts", ""]
@@ -847,7 +851,7 @@ def bump_assets():
     """Cache-busting: point every page's css/js links at a fresh ?v= value."""
     import time
     v = time.strftime("%Y%m%d%H%M")
-    pat = re.compile(r'(css/pages\.css|js/pages\.js|css/home\.css|css/styles\.css|css/tailwind\.css|js/main\.js|js/robot-sim\.js)(\?v=[A-Za-z0-9]+)?"')
+    pat = re.compile(r'(css/pages\.css|js/pages\.js|js/visits\.js|css/home\.css|css/styles\.css|css/tailwind\.css|js/main\.js|js/robot-sim\.js)(\?v=[A-Za-z0-9]+)?"')
     files = ZH_SOURCES + ["pages/blog/_template.html"]
     for rel in files:
         doc = read(rel)

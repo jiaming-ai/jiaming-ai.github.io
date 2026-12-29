@@ -23,11 +23,12 @@ How can robots generalize reliably in the real world?
 - Agentic robotics and recursive self-improvement (RSI). I study how robots learn from practice with little supervision. WorldSketch models the objects relevant to a task and plans how to move them.
 - Modular navigation. GeNIE separated route planning from terrain assessment. Our rovers drove in seven countries across three continents and won the Earth Rover Challenge at ICRA 2025.
 - Humanoid manipulation. We trained a vision-language-action model for industrial tasks and won the REAL-I Challenge at ICRA 2026.
-- Visual navigation and memory. CROSS helps robots recognize places as conditions change. ECROM lets robots search past observations for objects.
+- Visual navigation and memory. CROSS helps robots recognize places as conditions change, and CROSS 2 adds a fine-tuned geometric foundation model. An adapted CROSS reached first place on the Hilti x Trimble SLAM Challenge live leaderboard on 22 December 2026. ECROM lets robots search past observations for objects.
 
 ## Awards and honors
 
 - Phase 1 champion, PhyRC: Physical Robot Caregiving Challenge, IEEE ICRA 2027
+- Reached first place on the live SLAM leaderboard on 22 December 2026, Hilti x Trimble SLAM Challenge 2026 (CROSS)
 - Champion, REAL-I: Real-world Embodied AI Learning Challenge, IEEE ICRA 2026
 - Champion, Earth Rover Challenge, IEEE ICRA 2025
 - Best Workshop Paper Prize, WIR-M Workshop, IEEE/RSJ IROS 2025 (TOG)
@@ -44,6 +45,7 @@ How can robots generalize reliably in the real world?
 ## Publications (newest first)
 
 - [LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1](https://jiaming.im/looprua/): Jiaming Wang. arXiv preprint, 2026 (ICRA PhyRC Challenge Phase 1 winner) (arxiv: https://arxiv.org/abs/2612.40549)
+- [CROSS 2: Multi-Session Mapping with Change-Robust Relocalization](https://jiaming.im/CROSS/): Jiaming Wang, Jizhuo Chen, Zhiwei Xue, Volodymyr Shcherbyna, Linh Kästner, Harold Soh. arXiv preprint, 2026 (CROSS reached first on the Hilti SLAM live leaderboard, 22 Dec 2026) (arxiv: https://arxiv.org/abs/2612.23926)
 - [WorldSketch: Sketching World Models for Zero-Shot Mobile Manipulation](https://arxiv.org/abs/2611.00513): Jiaming Wang. arXiv preprint, 2026
 - [A Survey of Agentic Robotics: Toward Continual Self-Improvement](https://jiaming.im/agentic-robotics/): Jiaming Wang, Yuhua Jiang, Zhengcheng Shen, Harold Soh. Preprints.org, 2026 (paper: https://www.preprints.org/manuscript/202610.2747)
 - [Retrospective Open-Vocabulary Memory for Long-Term Object Search](https://jiaming.im/ecrom/): Jiaming Wang, Zhiwei Xue, Jizhuo Chen, Shiqi Peng, Harold Soh. arXiv preprint (under review), 2026 (arxiv: https://arxiv.org/abs/2610.00330)

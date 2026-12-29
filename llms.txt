@@ -18,7 +18,7 @@ Chinese edition: every main page has a Chinese-only twin under https://jiaming.i
 ## Research projects
 
 - [LoopRUA](https://jiaming.im/looprua/): self-improving robot-use agent, winner of PhyRC Challenge Phase 1 (ICRA 2027)
-- [CROSS](https://jiaming.im/CROSS/): change-robust online spatial-semantic topological mapping and relocalization (NeurIPS 2026)
+- [CROSS](https://jiaming.im/CROSS/): change-robust online spatial-semantic topological mapping and relocalization (NeurIPS 2026; CROSS 2: arXiv 2612.23926)
 - [ECROM](https://jiaming.im/ecrom/): retrospective open-vocabulary memory for long-term object search
 - [GeNIE](https://jiaming.im/genie/): generalizable navigation system for in-the-wild environments
 
@@ -36,6 +36,7 @@ Chinese edition: every main page has a Chinese-only twin under https://jiaming.i
 ## Selected publications
 
 - [LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1](https://jiaming.im/looprua/): Jiaming Wang. arXiv preprint, 2026 (ICRA PhyRC Challenge Phase 1 winner)
+- [CROSS 2: Multi-Session Mapping with Change-Robust Relocalization](https://jiaming.im/CROSS/): Jiaming Wang, Jizhuo Chen, Zhiwei Xue, Volodymyr Shcherbyna, Linh Kästner, Harold Soh. arXiv preprint, 2026 (CROSS reached first on the Hilti SLAM live leaderboard, 22 Dec 2026)
 - [A Survey of Agentic Robotics: Toward Continual Self-Improvement](https://jiaming.im/agentic-robotics/): Jiaming Wang, Yuhua Jiang, Zhengcheng Shen, Harold Soh. Preprints.org, 2026
 - [Retrospective Open-Vocabulary Memory for Long-Term Object Search](https://jiaming.im/ecrom/): Jiaming Wang, Zhiwei Xue, Jizhuo Chen, Shiqi Peng, Harold Soh. arXiv preprint (under review), 2026
 - [Learning Social Navigation from Internet Videos in the Policy State Space](https://jiaming.im/VideoSocNav/): Jiaming Wang, Duc Thang Nguyen, Jizhuo Chen, Volodymyr Shcherbyna, Diwen Liu, Zhengcheng Shen, Harold Soh. arXiv preprint (under review), 2026

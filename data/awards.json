@@ -8,6 +8,15 @@
         "image": "assets/img/awards/phyrc-icra27.jpg"
     },
     {
+        "title": "Reached 1st place on the live SLAM leaderboard (22 December 2026), Hilti x Trimble SLAM Challenge 2026",
+        "organization": "Hilti, Trimble and the University of Oxford",
+        "description": "CROSS adapted to a 360° camera and IMU: 2,462.9 of 2,500 points. The live board stays open after the official 2026 ranking, which closed on 15 May 2026",
+        "year": 2026,
+        "link": "https://submit.hilti-challenge.com/leaderboard?challengeType=CHALLENGE_2026&leaderboardVersion=LIVE&evaluationType=SLAM",
+        "image": "assets/img/awards/hilti-slam26.jpg",
+        "certificate": "assets/img/awards/hilti-slam-live-2026-12-22.jpg"
+    },
+    {
         "title": "Champion (1st Place), REAL-I: The 1st Real-world Embodied AI Learning Challenge",
         "organization": "IEEE ICRA 2026",
         "description": "Team NUS-CLEAR: Jiaming Wang, Jizhuo Chen, Diwen Liu; advisor Harold Soh",
